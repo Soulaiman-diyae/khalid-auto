@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Khalid Auto · Vente, achat, reprise de voitures</title>
+<meta name="description" content="Khalid Auto : voitures d'occasion avec le prix affiché sur chaque annonce. Vente, achat, reprise et dépôt de vente. Écrivez-nous sur WhatsApp ou passez au showroom." />
+<meta name="theme-color" content="#272727" />
+<meta property="og:title" content="Khalid Auto · Vente, achat, reprise" />
+<meta property="og:description" content="Voitures d'occasion, prix affichés, reprise acceptée. Écrivez-nous sur WhatsApp." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/brand/og-khalid-auto.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23272727'/%3E%3Cpath d='M6 21a10 10 0 0 1 20 0' fill='none' stroke='%23d88a1b' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M9 24h14' stroke='%23d88a1b' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#stock" data-i18n="skip">Aller au stock</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Z"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Khalid Auto"><img src="assets/brand/khalid-auto-logo.webp" width="900" height="606" alt="Khalid Auto" /></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#stock" data-i18n="nav.stock">Stock</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#faq" data-i18n="nav.faq">Questions</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Langue">
+        <button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">عربي</button><button type="button" data-lang="en" lang="en">EN</button>
+      </div>
+      <a class="btn btn-sm btn-or nav-wa" data-wa="wa.hello" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="nav.wa">WhatsApp</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mMenu" data-i18n-aria="nav.menu" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="m-menu" id="mMenu" aria-label="Menu" hidden>
+  <a href="#stock" data-i18n="nav.stock">Stock</a>
+  <a href="#services" data-i18n="nav.services">Services</a>
+  <a href="#reprise" data-i18n="nav.reprise">Faire reprendre ma voiture</a>
+  <a href="#faq" data-i18n="nav.faq">Questions</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
+  <a class="btn btn-or m-wa" data-wa="wa.hello" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="nav.wa">WhatsApp</span></a>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-in wrap">
+      <div class="hero-copy">
+        <p class="pill rv"><span class="live" aria-hidden="true"></span><span id="heroCount">Voitures disponibles</span></p>
+        <h1 class="d1 rv" data-i18n-html="hero.title">Vente.<br>Achat.<br><em>Reprise.</em></h1>
+        <p class="lead rv" data-i18n="hero.lead">Des voitures d'occasion avec le prix affiché sur chaque annonce. Repérez-la ici, venez l'essayer au showroom, et faites reprendre votre ancienne voiture si vous le souhaitez.</p>
+        <div class="budget rv" role="group" aria-labelledby="budgetTitle">
+          <p class="budget-k" id="budgetTitle" data-i18n="hero.budget">Votre budget</p>
+          <div class="budget-row" id="budgetRow"></div>
+        </div>
+      </div>
+      <div class="hero-media rv">
+        <svg class="arc arc-top" viewBox="0 0 200 100" aria-hidden="true"><path d="M10 100a90 90 0 0 1 180 0" /></svg>
+        <div class="hero-img">
+          <img src="assets/cars/range-rover-evoque-2021-0.webp" width="1200" height="1600" alt="Range Rover Evoque blanc dans le showroom Khalid Auto" fetchpriority="high" decoding="async" data-i18n-alt="hero.imgAlt" />
+        </div>
+        <a class="tag" id="heroTag" href="#voiture-range-rover-evoque-2021">
+          <span class="tag-k" data-i18n="hero.pick">Coup de cœur</span>
+          <span class="tag-name" id="heroTagName">Range Rover Evoque</span>
+          <span class="tag-meta" id="heroTagMeta"></span>
+          <span class="tag-price" id="heroTagPrice"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF BAND -->
+  <section class="band" aria-label="Khalid Auto">
+    <ul class="band-in wrap">
+      <li><b id="bCount">19</b><span data-i18n="band.stock">véhicules en stock</span></li>
+      <li><b id="bFrom">73 000</b><span data-i18n="band.from">DH, le prix d'entrée</span></li>
+      <li><b id="bMakes">12</b><span data-i18n="band.makes">marques, de la citadine au 4x4</span></li>
+      <li><b>4</b><span data-i18n="band.services">services : vente, achat, reprise, dépôt</span></li>
+    </ul>
+  </section>
+
+  <!-- STOCK -->
+  <section class="stock" id="stock" aria-labelledby="stockTitle">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <p class="eyebrow" data-i18n="stock.eyebrow">Au showroom maintenant</p>
+          <h2 class="d2" id="stockTitle" data-i18n="stock.title">Le stock</h2>
+        </div>
+        <p class="sec-lead" data-i18n="stock.lead">Touchez une annonce pour voir toutes les photos et la fiche. Une question ? Le bouton WhatsApp de chaque annonce envoie le nom de la voiture avec votre message.</p>
+      </div>
+
+      <form class="tools" id="tools" role="search" autocomplete="off" onsubmit="return false">
+        <label class="q"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span class="sr" data-i18n="f.search">Rechercher</span><input id="fQ" type="search" data-i18n-ph="f.searchPh" placeholder="Marque, modèle, couleur…" /></label>
+        <div class="chips" id="typeChips" role="group" data-i18n-aria="f.type" aria-label="Type"></div>
+        <div class="selects">
+          <label class="sel"><span data-i18n="f.budget">Budget</span><select id="fBudget"></select></label>
+          <label class="sel"><span data-i18n="f.gear">Boîte</span><select id="fGear"></select></label>
+          <label class="sel"><span data-i18n="f.fuel">Carburant</span><select id="fFuel"></select></label>
+          <label class="sel"><span data-i18n="f.sort">Trier</span><select id="fSort"></select></label>
+        </div>
+      </form>
+      <div class="tools-2">
+        <p class="count" id="count" role="status"></p>
+        <button class="link" id="clear" type="button" hidden data-i18n="f.clear">Effacer les filtres</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <p class="d4" data-i18n="f.emptyT">Rien ne correspond pour l'instant</p>
+        <p data-i18n="f.emptyP">Dites-nous ce que vous cherchez : nous recevons de nouvelles voitures chaque semaine.</p>
+        <a class="btn btn-or" data-wa="wa.search" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="f.emptyBtn">Je cherche une voiture</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="svc" id="services" aria-labelledby="svcTitle">
+    <div class="wrap svc-in">
+      <div class="svc-side">
+        <p class="eyebrow on-dark" data-i18n="svc.eyebrow">Ce que nous faisons</p>
+        <h2 class="d2" id="svcTitle" data-i18n="svc.title">Une voiture à acheter, à vendre ou à échanger</h2>
+        <p class="sec-lead" data-i18n="svc.lead">Que vous cherchiez votre prochaine voiture ou que vous vouliez vous séparer de l'actuelle, tout se règle au même endroit, avec la même équipe.</p>
+      </div>
+      <ol class="svc-list">
+        <li class="rv"><span class="svc-n">01</span><div><h3 class="d4" data-i18n="svc.1t">Vente</h3><p data-i18n="svc.1p">Prix affiché, fiche claire, essai sur place. Vous traitez directement avec nous, sans intermédiaire.</p><a class="link-arrow" href="#stock"><span data-i18n="svc.1a">Voir le stock</span><svg class="ic"><use href="#i-arrow"/></svg></a></div></li>
+        <li class="rv"><span class="svc-n">02</span><div><h3 class="d4" data-i18n="svc.2t">Achat</h3><p data-i18n="svc.2p">Vous vendez votre voiture ? Envoyez la marque, l'année, le kilométrage et quelques photos : nous vous faisons une offre.</p><a class="link-arrow" href="#reprise" data-svc="achat"><span data-i18n="svc.2a">Recevoir une offre</span><svg class="ic"><use href="#i-arrow"/></svg></a></div></li>
+        <li class="rv"><span class="svc-n">03</span><div><h3 class="d4" data-i18n="svc.3t">Reprise</h3><p data-i18n="svc.3p">Votre ancienne voiture est déduite du prix de la nouvelle. Une seule visite, un seul échange de papiers.</p><a class="link-arrow" href="#reprise" data-svc="reprise"><span data-i18n="svc.3a">Estimer ma reprise</span><svg class="ic"><use href="#i-arrow"/></svg></a></div></li>
+        <li class="rv"><span class="svc-n">04</span><div><h3 class="d4" data-i18n="svc.4t">Dépôt de vente</h3><p data-i18n="svc.4p">Laissez votre voiture chez nous : nous la présentons au showroom et sur nos réseaux, et nous la vendons pour vous.</p><a class="link-arrow" href="#reprise" data-svc="depot"><span data-i18n="svc.4a">Déposer ma voiture</span><svg class="ic"><use href="#i-arrow"/></svg></a></div></li>
+      </ol>
+    </div>
+
+    <div class="wrap">
+      <form class="offer rv" id="reprise" novalidate>
+        <div class="offer-head">
+          <h3 class="d3" data-i18n="of.title">Parlez-nous de votre voiture</h3>
+          <p data-i18n="of.lead">Quatre informations suffisent pour une première offre. Le message part sur WhatsApp, ajoutez-y vos photos.</p>
+        </div>
+        <div class="offer-fields">
+          <label class="fld fld-2"><span data-i18n="of.svc">Je souhaite</span><select id="oSvc">
+            <option value="reprise" data-i18n="of.svcR">Faire reprendre ma voiture</option>
+            <option value="achat" data-i18n="of.svcA">Vendre ma voiture</option>
+            <option value="depot" data-i18n="of.svcD">La mettre en dépôt-vente</option>
+          </select></label>
+          <label class="fld fld-2"><span data-i18n="of.model">Marque et modèle</span><input id="oModel" data-i18n-ph="of.modelPh" placeholder="Ex. Dacia Logan" required /></label>
+          <label class="fld fld-s"><span data-i18n="of.year">Année</span><input id="oYear" inputmode="numeric" maxlength="4" placeholder="2019" required /></label>
+          <label class="fld fld-s"><span data-i18n="of.km">Kilométrage</span><input id="oKm" inputmode="numeric" placeholder="120 000" required /></label>
+          <button class="btn btn-ink" type="submit"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="of.send">Envoyer sur WhatsApp</span></button>
+        </div>
+        <p class="ferr" id="oErr" role="alert"></p>
+        <div class="wa-go-box" id="oGo" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-sec" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq-in">
+      <div class="rv">
+        <p class="eyebrow" data-i18n="faq.eyebrow">Bon à savoir</p>
+        <h2 class="d2" id="faqTitle" data-i18n="faq.title">Questions fréquentes</h2>
+      </div>
+      <div class="faq">
+        <details class="rv"><summary data-i18n="faq.1q">Les prix sont-ils négociables ?</summary><p data-i18n="faq.1a">Les annonces marquées « Négociable » le sont. Pour les autres, le prix affiché est déjà notre meilleur prix, mais écrivez-nous pour en parler.</p></details>
+        <details class="rv"><summary data-i18n="faq.2q">Puis-je essayer la voiture avant d'acheter ?</summary><p data-i18n="faq.2a">Oui. Réservez une visite plus bas sur cette page et nous préparons la voiture pour un essai.</p></details>
+        <details class="rv"><summary data-i18n="faq.3q">Acceptez-vous la reprise de ma voiture ?</summary><p data-i18n="faq.3a">Oui. Les annonces marquées « Reprise acceptée » la proposent directement. Pour les autres voitures, demandez-nous : on regarde au cas par cas.</p></details>
+        <details class="rv"><summary data-i18n="faq.4q">Comment fonctionne le dépôt de vente ?</summary><p data-i18n="faq.4a">Vous laissez votre voiture chez nous et nous fixons le prix ensemble. Nous la présentons au showroom et sur Instagram, et nous la vendons pour vous.</p></details>
+        <details class="rv"><summary data-i18n="faq.5q">Que veut dire « dédouanée en 2025 » ?</summary><p data-i18n="faq.5a">La voiture a été importée puis dédouanée au Maroc cette année-là : ses papiers marocains datent de cette date, même si le modèle est plus ancien.</p></details>
+        <details class="rv"><summary data-i18n="faq.6q">Vendez-vous aussi des quads ?</summary><p data-i18n="faq.6a">Oui, quand nous en avons. Ils sont dans le stock avec les voitures, filtre « Quad ».</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT: stacked layers -->
+  <section class="stack-sec" id="contact" aria-labelledby="stackTitle">
+    <div class="stack-pin">
+      <div class="stack-head rv">
+        <p class="eyebrow" data-i18n="st.eyebrow">Passez nous voir</p>
+        <h2 class="d2" id="stackTitle" data-i18n-html="st.title"><span class="nw">Suivez-nous,</span> <span class="nw">trouvez-nous,</span> réservez</h2>
+      </div>
+
+      <div class="stack" id="stack">
+        <article class="scard" data-label-key="st.l1" aria-labelledby="sc1">
+          <div class="scard-in">
+            <div class="scard-visual">
+              <div class="ig" aria-hidden="true">
+                <div class="ig-top">
+                  <span class="ig-av"><img src="assets/brand/khalid-auto-logo.webp" width="900" height="606" alt="" loading="lazy" /></span>
+                  <div><p class="ig-name">Khalid Auto</p><p class="ig-handle">@khalid_auto_kl1</p></div>
+                  <span class="ig-follow" data-i18n="st.follow">Suivre</span>
+                </div>
+                <div class="ig-grid" id="igGrid"></div>
+              </div>
+              <span class="float f1"><svg class="ic"><use href="#i-ig"/></svg><span data-i18n="st.f1">Nouveaux arrivages</span></span>
+              <span class="float f2"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="st.f2">Réponse rapide</span></span>
+            </div>
+            <div class="scard-copy">
+              <p class="scard-tag">01 / 03</p>
+              <h3 class="d3" id="sc1" data-i18n="st.1t">Voyez les arrivages avant tout le monde</h3>
+              <p class="scard-text" data-i18n="st.1p">Chaque nouvelle voiture passe d'abord sur notre Instagram, en photos et en vidéo. Suivez-nous, et écrivez-nous sur WhatsApp pour la réserver.</p>
+              <div class="row">
+                <a class="btn btn-or" id="igBtn" target="_blank" rel="noopener"><svg class="ic"><use href="#i-ig"/></svg><span>@khalid_auto_kl1</span></a>
+                <a class="btn btn-line" data-wa="wa.hello" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="st.wa">WhatsApp</span></a>
+              </div>
+            </div>
+            <span class="scard-num" aria-hidden="true">01</span>
+          </div>
+        </article>
+
+        <article class="scard" data-label-key="st.l2" aria-labelledby="sc2">
+          <div class="scard-in">
+            <div class="scard-visual photo">
+              <img src="assets/cars/kia-picanto-2022-1-sm.webp" width="540" height="720" alt="La devanture du showroom Khalid Auto le soir" loading="lazy" data-i18n-alt="st.shopAlt" />
+              <span class="chip-live"><span class="live" aria-hidden="true"></span>Khalid Auto</span>
+            </div>
+            <div class="scard-copy">
+              <p class="scard-tag">02 / 03</p>
+              <h3 class="d3" id="sc2" data-i18n="st.2t">Passez au showroom</h3>
+              <p class="scard-text" data-i18n="st.2p">Toutes les voitures du site sont chez nous. Appelez avant de venir pour qu'on prépare celle qui vous intéresse.</p>
+              <dl class="facts" id="facts">
+                <div><dt><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="st.phones">Téléphone et WhatsApp</span></dt><dd id="phones"></dd></div>
+                <div id="addrRow"><dt><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="st.addr">Adresse</span></dt><dd id="addr"></dd></div>
+                <div id="hoursRow"><dt><svg class="ic"><use href="#i-clock"/></svg><span data-i18n="st.hours">Horaires</span></dt><dd id="hours"></dd></div>
+              </dl>
+              <div class="row">
+                <a class="btn btn-or" id="mapsBtn" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg><span data-i18n="st.maps">Itinéraire Google Maps</span></a>
+                <a class="btn btn-line" id="callBtn"><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="st.call">Appeler</span></a>
+              </div>
+            </div>
+            <span class="scard-num" aria-hidden="true">02</span>
+          </div>
+        </article>
+
+        <article class="scard" data-label-key="st.l3" aria-labelledby="sc3">
+          <div class="scard-in">
+            <div class="scard-visual visit" id="visitVisual">
+              <p class="visit-k" data-i18n="st.yourVisit">Votre visite</p>
+              <div class="visit-img"><img id="visitImg" src="assets/brand/khalid-auto-logo.webp" alt="" loading="lazy" /></div>
+              <p class="visit-car" id="visitCar"></p>
+              <p class="visit-sub" id="visitSub"></p>
+            </div>
+            <div class="scard-copy">
+              <p class="scard-tag">03 / 03</p>
+              <h3 class="d3" id="sc3" data-i18n="st.3t">Réservez une visite</h3>
+              <p class="scard-text" data-i18n="st.3p">Dites-nous quelle voiture vous voulez voir. Nous confirmons l'heure sur WhatsApp.</p>
+              <form class="form" id="visitForm" novalidate>
+                <div class="form-row">
+                  <label class="fld"><span data-i18n="st.name">Nom complet</span><input id="vName" autocomplete="name" required /></label>
+                  <label class="fld"><span data-i18n="st.tel">Téléphone</span><input id="vPhone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+                </div>
+                <label class="fld"><span data-i18n="st.car">Voiture à voir</span><select id="vCar"></select></label>
+                <button class="btn btn-or" type="submit"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="st.send">Envoyer sur WhatsApp</span></button>
+                <p class="ferr" id="vErr" role="alert"></p>
+                <div class="wa-go-box" id="vGo" aria-live="polite"></div>
+              </form>
+            </div>
+            <span class="scard-num" aria-hidden="true">03</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="stack-progress" aria-hidden="true">
+        <span id="stackLabel"></span>
+        <div class="sdots" id="sdots"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-mark" aria-hidden="true">KHALID AUTO</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <p data-i18n="foot.tag">Vente, achat, reprise et dépôt de vente de voitures d'occasion.</p>
+        <a class="btn btn-or" data-wa="wa.hello" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span data-i18n="foot.wa">Écrivez-nous</span></a>
+      </div>
+      <nav class="foot-col" aria-label="Liens"><h2 data-i18n="foot.links">Le site</h2><a href="#stock" data-i18n="nav.stock">Stock</a><a href="#services" data-i18n="nav.services">Services</a><a href="#reprise" data-i18n="nav.reprise">Faire reprendre ma voiture</a><a href="#faq" data-i18n="nav.faq">Questions</a></nav>
+      <div class="foot-col"><h2 data-i18n="foot.call">Appelez-nous</h2><div id="footPhones"></div></div>
+      <div class="foot-col"><h2 data-i18n="foot.follow">Suivez-nous</h2><a id="footIg" target="_blank" rel="noopener">Instagram · @khalid_auto_kl1</a><a data-wa="wa.hello" target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+    <div class="foot-bar">
+      <span>© <span id="year"></span> Khalid Auto</span>
+      <span class="sig" lang="en" dir="ltr">Made with passion by <a href="https://wa.me/212636150632" target="_blank" rel="noopener">Diyae</a> &amp; <a href="https://wa.me/212675920379" target="_blank" rel="noopener">Soulaiman</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="wa.hello" target="_blank" rel="noopener" data-i18n-aria="nav.wa" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+
+<dialog id="carDlg" aria-labelledby="dTitle">
+  <div class="dlg">
+    <button class="icon-btn dlg-close" type="button" data-close data-i18n-aria="d.close" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="gal">
+      <div class="gal-track" id="galTrack" tabindex="0"></div>
+      <button class="icon-btn gal-prev" type="button" data-gal="-1" data-i18n-aria="d.prev" aria-label="Photo précédente"><svg class="ic"><use href="#i-left"/></svg></button>
+      <button class="icon-btn gal-next" type="button" data-gal="1" data-i18n-aria="d.next" aria-label="Photo suivante"><svg class="ic"><use href="#i-right"/></svg></button>
+      <p class="gal-count" id="galCount" dir="ltr"></p>
+      <div class="gal-thumbs" id="galThumbs"></div>
+    </div>
+    <div class="dinfo" id="dInfo"></div>
+  </div>
+</dialog>
+</body>
+</html>
