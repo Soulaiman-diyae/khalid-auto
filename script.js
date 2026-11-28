@@ -305,6 +305,7 @@ function renderGrid(){
   const active=F.q||F.type||F.budget||F.gear||F.fuel||F.sort!=='featured';
   $('#clear').hidden=!active;
   $$('#typeChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===F.type)));
+  document.dispatchEvent(new Event('ka:layout'));
 }
 $('#typeChips').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;F.type=b.dataset.type;renderGrid()});
 fQ.addEventListener('input',()=>{F.q=fQ.value.trim();renderGrid()});
@@ -514,7 +515,8 @@ function fitCards(){
     if(need>room)fit.style.zoom=Math.max(.7,room/need).toFixed(3);
   });
 }
-const STEP=600;
+/* one card change per 520px of scrolling */
+const STEP=520;
 
 /* first paint */
 captureFR();
@@ -522,13 +524,15 @@ const qs=new URLSearchParams(location.search).get('lang');
 setLang(qs||store.get('ka-lang')||'fr',false);
 route();
 
-addEventListener('load',()=>{
+/* Scroll motion starts as soon as this (deferred) script runs, not on window load: load waits for every photo,
+   and on a slow connection a visitor could reach the contact section before the layers were even set up. */
+(function initMotion(){
   if(!(window.gsap&&window.ScrollTrigger)){$$('.rv').forEach(el=>el.classList.add('in'));return}
   gsap.registerPlugin(ScrollTrigger);
   gsap.matchMedia().add({desk:'(min-width: 900px) and (min-height: 560px)',list:'(max-width: 899px), (max-height: 559px)'},ctx=>{
     if(ctx.conditions.desk){
       stackSec.classList.add('is-stacked');
-      const n=scards.length,HOLD=.5,pin=$('.stack-pin',stackSec),stack=$('#stack'),run=Math.round((n-1+HOLD)*STEP);
+      const n=scards.length,HOLD=.3,pin=$('.stack-pin',stackSec),stack=$('#stack'),run=Math.round((n-1+HOLD)*STEP);
       stackSec.style.setProperty('--run',run+'px');
       const parked=()=>pin.clientHeight-(stack.getBoundingClientRect().top-pin.getBoundingClientRect().top)+24;
       scards.forEach((c,i)=>gsap.set(c,{zIndex:i+1}));
@@ -559,8 +563,17 @@ addEventListener('load',()=>{
     scards.forEach(c=>settle(gsap.timeline({scrollTrigger:{trigger:c,start:'top 88%',end:'top 45%',scrub:1}}),c,0,1,false));
   });
   ScrollTrigger.addEventListener('refresh',fitCards);
+  /* The layers are driven by scroll positions measured once. Anything that changes the page height above them
+     (photos arriving, fonts, opening an FAQ answer, filtering the stock, switching language) would leave those
+     positions stale: the section then pins while the cards do not move. So re-measure whenever the height changes. */
+  let lastH=document.body.scrollHeight,remeasure=0;
+  const onHeight=()=>{const h=document.body.scrollHeight;if(h===lastH)return;lastH=h;clearTimeout(remeasure);remeasure=setTimeout(()=>ScrollTrigger.refresh(),120)};
+  if('ResizeObserver' in window)new ResizeObserver(onHeight).observe(document.body);
+  document.addEventListener('toggle',onHeight,true);
+  document.addEventListener('ka:layout',onHeight);
   if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger.refresh());
-});
+  addEventListener('load',()=>ScrollTrigger.refresh());
+})();
 const stepY=i=>stackST?stackST.start+(stackST.end-stackST.start)*(i===scards.length-1?1:i/stackTL.duration()):null;
 sdots.addEventListener('click',e=>{const d=e.target.closest('[data-i]');if(d&&stackST)scrollTo({top:stepY(+d.dataset.i),behavior:'smooth'})});
 /* links to #contact land on the booking card, not the first card */
