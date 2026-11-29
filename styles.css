@@ -15,7 +15,10 @@
   --nav-h:72px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 8px);-webkit-text-size-adjust:100%}
+/* no CSS smooth scrolling: it turns the instant scroll jumps ScrollTrigger makes while re-measuring into slow glides,
+   so the layers measured the wrong place whenever the page re-measured with the visitor scrolled down.
+   In-page links glide through script.js instead. */
+html{scroll-padding-top:calc(var(--nav-h) + 8px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 html[lang=ar] body{font-family:var(--f-ar)}
 img{max-width:100%;height:auto;display:block}
@@ -228,29 +231,84 @@ html[dir=rtl] .fld select{background-position:left 10px center}
 .faq details[open] summary::after{transform:rotate(45deg);background-color:var(--or)}
 .faq p{margin:0 0 22px;color:var(--mut);max-width:640px}
 
-/* stacked contact layers (static list until script.js adds .is-stacked) */
-.stack-sec{background:var(--paper-2)}
-.stack-pin{max-width:var(--wrap);margin:0 auto;padding:clamp(64px,9vw,112px) var(--gut);display:flex;flex-direction:column;gap:40px}
-.stack-head{text-align:center;display:flex;flex-direction:column;align-items:center}
-.stack{display:flex;flex-direction:column;gap:20px}
-.scard{position:relative;background:var(--card);border-radius:var(--r3);overflow:hidden;box-shadow:0 -14px 36px rgba(39,39,39,.18),0 0 0 1px var(--line);transform-origin:50% 0}
-.scard-shade{position:absolute;inset:0;z-index:5;background:var(--ink);opacity:0;pointer-events:none}
+/* ===== contact layers: ported from Aurea Premium Cars (live site), same rules and motion =====
+   Aurea's colour tokens are mapped here to Khalid Auto's charcoal and orange, scoped to this section,
+   so the rules below are Aurea's own. Static list until script.js turns on .is-stacked. */
+.stack-sec{
+  --s0:#1d1d1d;--s1:#2a2a2a;--s3:#454340;
+  --line:rgba(244,241,235,.09);--line2:rgba(244,241,235,.16);
+  --gold:var(--or);--gold-line:rgba(216,138,27,.45);
+  --tx:#f4f1eb;--tx2:#bdb6aa;--mut:#8f877b;
+  --sp4:4px;--sp8:8px;--sp12:12px;--sp16:16px;--sp24:24px;--sp32:32px;--sp40:40px;--sp48:48px;--sp64:64px;--sp80:80px;--sp96:96px;
+  background:#1b1b1b;color:var(--tx)}
+.stack-sec .stack-head .d2{color:var(--tx)}
+.stack-sec .eyebrow{color:var(--gold)}
+.stack-pin{max-width:var(--wrap);margin:0 auto;padding:var(--sp96) var(--gut);display:flex;flex-direction:column;gap:var(--sp40)}
+.stack-head{display:flex;flex-direction:column;align-items:center;gap:var(--sp12);text-align:center}
+.stack{display:flex;flex-direction:column;gap:var(--sp24)}
+.scard{background:var(--s1);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 -24px 48px rgba(0,0,0,.55);transform-origin:50% 0}
 .scard-in{position:relative;display:grid;grid-template-columns:5fr 6fr;height:100%}
-.scard-visual{position:relative;background:var(--ink);color:var(--on-dark);display:grid;place-items:center;padding:32px;overflow:hidden;min-height:380px}
-.scard-copy{position:relative;z-index:1;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden}
+.scard-visual{position:relative;background:var(--s0);box-shadow:inset -1px 0 0 var(--line);display:grid;place-items:center;padding:var(--sp32);overflow:hidden;min-height:360px}
+.scard-copy{position:relative;z-index:1;padding:var(--sp48);display:flex;flex-direction:column;justify-content:center;gap:var(--sp12);overflow:hidden}
+.scard-tag{margin:0;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.scard-copy .d3{color:var(--tx)}
+.scard-text{margin:0;color:var(--tx2);max-width:440px}
+.scard-copy .row{margin-top:var(--sp12)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.scard-num{position:absolute;inset-inline-end:var(--sp32);bottom:calc(var(--sp24) * -1);font-size:160px;line-height:1;font-weight:600;letter-spacing:-.04em;color:rgba(239,233,222,.035);pointer-events:none;user-select:none}
+.stack-progress{display:none;align-items:center;justify-content:center;gap:var(--sp16);color:var(--tx2);font-size:14px;font-weight:600}
+.sdots{display:flex;gap:var(--sp8)}
+.sdot{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:var(--s3);cursor:pointer;transition:width var(--fast) var(--ease),background-color var(--fast) var(--ease)}
+.sdot.on{width:24px;background:var(--gold)}
+/* the layer dots are small to look at, but get a finger-sized area to click */
+.sdot{position:relative}
+.sdot::before{content:"";position:absolute;inset:-14px -6px}
+/* stacked mode (desktop). The pinned frame clips everything outside it, so waiting cards (parked just below the frame)
+   can never peek out, before, during or after the pin. Spacing scales with the screen height so the text always fits. */
+.stack-sec.is-stacked{height:calc(100svh + var(--run,0px))}
+/* Aurea hides its header while scrolling; Khalid Auto's stays, so the frame's top padding includes the header height */
+.is-stacked .stack-pin{position:sticky;top:0;height:100svh;overflow:hidden;padding-top:calc(var(--nav-h) + clamp(16px,4vh,40px));padding-bottom:clamp(16px,2.6vh,24px);gap:clamp(16px,3vh,28px)}
+.is-stacked .stack{display:block;position:relative;flex:1;min-height:0;max-height:620px;width:100%;margin:clamp(20px,3.4vh,34px) auto 0}
+.is-stacked .scard{position:absolute;inset:0;will-change:transform;transform-origin:50% 0}
+/* GSAP moves these every frame: CSS transitions on them must never delay its changes */
+.stack-pin,.stack,.scard,.scard-in,.scard-visual,.scard-copy{transition:none!important}
+.is-stacked .scard-visual{min-height:0;padding:clamp(16px,3vh,32px);container-type:size}
+.is-stacked .scard-copy{padding:clamp(24px,4.2vh,48px) clamp(28px,3.6vw,56px);gap:clamp(6px,1.2vh,12px)}
+.is-stacked .scard-copy .row{margin-top:clamp(4px,1.2vh,12px)}
+.is-stacked .stack-progress{display:flex;position:relative;z-index:20}
+@media(max-height:820px){
+  .is-stacked .form{gap:var(--sp4)}
+  .is-stacked .form input,.is-stacked .form select{height:40px}
+  .is-stacked .scard-text{font-size:13px;line-height:19px}
+  .is-stacked .float{display:none}
+}
+/* the stack also runs on narrower desktop windows (900-1024px) and short ones, always with the two-column card */
+.is-stacked .scard-in{grid-template-columns:5fr 6fr}
+.is-stacked .scard-visual{box-shadow:inset -1px 0 0 var(--line)}
+.is-stacked .scard-num{font-size:clamp(96px,18vh,160px)}
+/* a card's text sits in one block; script.js shrinks it a little (zoom) only when a short screen can't fit it */
 .scard-fit{display:flex;flex-direction:column;gap:inherit}
-.scard-tag{margin:0;font-size:13px;font-weight:700;color:var(--or-ink);font-variant-numeric:tabular-nums;letter-spacing:.06em}
-.scard-text{margin:0;color:var(--mut);max-width:460px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.scard-num{position:absolute;inset-inline-end:28px;bottom:-26px;font-stretch:125%;font-weight:900;font-size:170px;line-height:1;color:rgba(216,138,27,.08);pointer-events:none;user-select:none}
+@media(max-height:700px){
+  .is-stacked .stack-pin{padding-top:calc(var(--nav-h) + clamp(8px,2vh,16px))}
+  .is-stacked .stack-head .d2{font-size:clamp(28px,5.6vh,44px)}
+  .is-stacked .stack-head .eyebrow{display:none}
+  .is-stacked .stack{margin-top:clamp(16px,3vh,24px)}
+}
+/* very tall screens: the layer frame sits in the middle of the screen instead of leaving a big empty band below it */
+@media(min-height:1000px){.is-stacked .stack-pin{justify-content:center}.is-stacked .stack{flex:0 0 auto;height:620px}}
+.scrolling .stack{pointer-events:none}   /* see script.js: no hover redraws on the layer cards mid-scroll */
+.stack-sec:not(.is-stacked) .scard{position:relative}
+
+/* ----- card contents (Khalid Auto), styled for the dark layers ----- */
 /* 01 instagram mock */
 .ig{width:min(320px,100%);background:#fff;color:var(--ink);border-radius:var(--r3);padding:12px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.is-stacked .ig{width:min(320px,100cqw - 24px,(100cqh - 24px) * .95)}
 .ig-top{display:flex;align-items:center;gap:10px}
 .ig-top>div{flex:1;min-width:0}
 .ig-av{width:42px;height:42px;border-radius:50%;border:2px solid var(--or);display:grid;place-items:center;overflow:hidden;background:#fff;flex:none}
 .ig-av img{width:36px;object-fit:contain}
 .ig-name{margin:0;font-weight:800;font-size:14px}
-.ig-handle{margin:0;font-size:12px;color:var(--mut)}
+.ig-handle{margin:0;font-size:12px;color:#6a645c}
 .ig-follow{font-size:12px;font-weight:700;background:var(--or);padding:6px 12px;border-radius:var(--r1)}
 .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:var(--r2);overflow:hidden}
 .ig-grid img{aspect-ratio:1;object-fit:cover;width:100%}
@@ -259,49 +317,38 @@ html[dir=rtl] .fld select{background-position:left 10px center}
 .f1{top:12%;inset-inline-start:7%;transform:rotate(-4deg)}
 .f2{bottom:12%;inset-inline-end:7%;background:#fff;transform:rotate(3deg)}
 /* 02 shopfront */
-.scard-visual.photo{padding:0}
+.scard-visual.photo,.is-stacked .scard-visual.photo{padding:0}
 .scard-visual.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.chip-live{position:absolute;bottom:18px;inset-inline-start:18px;display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:rgba(39,39,39,.85);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:700}
+.chip-live{position:absolute;bottom:18px;inset-inline-start:18px;display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:rgba(20,20,20,.85);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:700}
 .facts{display:grid;gap:14px;margin:6px 0 0}
 .facts>div{display:grid;gap:4px}
 .facts dt{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 html[lang=ar] .facts dt{letter-spacing:0}
-.facts dt .ic{width:16px;height:16px;color:var(--or)}
-.facts dd{margin:0;font-weight:700;font-size:17px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.facts dt .ic{width:16px;height:16px;color:var(--gold)}
+.facts dd{margin:0;font-weight:700;font-size:17px;display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--tx)}
 .facts dd a{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
-.facts dd a:hover{color:var(--or-ink)}
-.facts dd small{display:block;width:100%;font-weight:500;font-size:14px;color:var(--mut)}
+.facts dd a:hover{color:var(--gold)}
 /* 03 visit */
 .scard-visual.visit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
-.visit-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--or);border:1px solid rgba(216,138,27,.5);border-radius:var(--r1);padding:4px 10px}
+.visit-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-line);border-radius:var(--r1);padding:4px 10px}
 .visit-img{width:min(260px,70%);aspect-ratio:4/3;border-radius:var(--r2);overflow:hidden;background:#fff;display:grid;place-items:center}
+.is-stacked .visit-img{width:min(260px,70%,(100cqh - 130px) * 1.33)}
 .visit-img img{width:100%;height:100%;object-fit:cover}
 .visit-img.logo img{object-fit:contain;padding:14px}
-.visit-car{margin:6px 0 0;font-stretch:112%;font-weight:800;font-size:20px}
-.visit-sub{margin:0;font-size:14px;color:var(--on-dark-mut)}
+.visit-car{margin:6px 0 0;font-stretch:112%;font-weight:800;font-size:20px;color:var(--tx)}
+.visit-sub{margin:0;font-size:14px;color:var(--tx2)}
 .form{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form .fld input,.form .fld select{border-color:var(--line-2)}
+.form .fld>span{color:var(--tx2)}
+.form .fld input,.form .fld select{background-color:var(--s0);border-color:var(--line2);color:var(--tx)}
+.form .fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23f4f1eb' stroke-width='2.2' d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.form .fld input:focus,.form .fld select:focus{border-color:var(--gold)}
+.form .fld input.bad{border-color:#e5484d}
+.form .ferr{color:#ff8a80}
 .form .btn{align-self:flex-start}
 .form .ferr:empty{display:none}
-.stack-progress{display:none;align-items:center;justify-content:center;gap:16px;font-size:14px;font-weight:600;color:var(--mut)}
-.sdots{display:flex;gap:8px}
-.sdot{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:var(--line-2);transition:width var(--fast) var(--ease),background-color var(--fast) var(--ease)}
-.sdot.on{width:26px;background:var(--or)}
-/* stacked mode (desktop). The sticky frame clips everything, so waiting cards parked below it never peek out. */
-.stack-sec.is-stacked{height:calc(100svh + var(--run,0px))}
-.is-stacked .stack-pin{position:sticky;top:0;height:100svh;overflow:hidden;padding-top:calc(var(--nav-h) + clamp(16px,4vh,40px));padding-bottom:clamp(16px,2.6vh,24px);gap:clamp(12px,2.4vh,24px)}
-/* the top margin leaves room for the two layers that step up behind the front card (2 x 22px) */
-.is-stacked .stack{display:block;position:relative;flex:1;min-height:0;max-height:600px;width:100%;margin:clamp(36px,6vh,56px) auto 0}
-.is-stacked .scard{position:absolute;inset:0;will-change:transform}
-.stack-pin,.stack,.scard,.scard-in,.scard-visual,.scard-copy{transition:none!important}
-.is-stacked .scard-visual{min-height:0;padding:clamp(16px,3vh,32px)}
-.is-stacked .scard-visual.photo{padding:0}
-.is-stacked .scard-num{font-size:clamp(96px,18vh,170px)}
-.is-stacked .scard-copy{padding:clamp(20px,4.5vh,52px) clamp(28px,3.6vw,52px)}
-.is-stacked .visit-img{width:min(260px,70%,30vh)}
-.is-stacked .stack-progress{display:flex}
-@media(max-height:720px){.is-stacked .stack-head .d2{font-size:clamp(28px,5.4vh,44px)}.is-stacked .stack-head .eyebrow{margin-bottom:6px}}
+.scard .btn-line{border-color:var(--line2);color:var(--tx)}
+.scard .btn-line:hover{border-color:var(--tx)}
 
 /* footer */
 .foot{background:var(--ink);color:var(--on-dark);padding:clamp(48px,6vw,80px) 0 28px;overflow:hidden}
@@ -436,6 +483,19 @@ html[lang=ar] .spec dt{letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}
+  /* a true zero (as on Aurea): a tiny non-zero duration turns every style change into a mini transition,
+     which made the pinned card stack lag a frame behind GSAP (the first layer jumped, the last one blinked) */
+  *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* a car listed without photos shows the logo on a plain background */
+.car-media img.nophoto{object-fit:contain;padding:18%;background:var(--paper-2)}
+.gal-track figure.nophoto{background:var(--paper-2)}
+.gal-track figure.nophoto img{object-fit:contain;padding:12%}
+/* the info panel scrolls as a whole; its blocks keep their full height instead of being squeezed */
+.dinfo>*{flex-shrink:0}
+/* one photo (or none): no arrows and no counter */
+.gal.single .gal-prev,.gal.single .gal-next,.gal.single .gal-count,.gal.single .gal-thumbs{display:none}
+/* the search box keeps room for its placeholder when the filter row is short */
+.q{min-width:min(260px,100%)}

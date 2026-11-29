@@ -16,29 +16,26 @@ const CFG={
    km / fuel / gear / cv / tax: null when unknown, and the line is simply not shown.
    photos: file numbers, first one is the cover. Files: assets/cars/<id>-<n>.webp and <id>-<n>-sm.webp */
 const CARS=[
- {id:'range-rover-evoque-2021',make:'Land Rover',model:'Range Rover Evoque',type:'suv',year:2021,customs:2025,km:90000,fuel:'diesel',gear:'auto',cv:8,tax:1500,price:370000,nego:true,color:'white',photos:[0,1,2,3,4]},
- {id:'volkswagen-tiguan-r-line-2021',make:'Volkswagen',model:'Tiguan',trim:'Hybride',type:'suv',year:2021,customs:2025,km:120000,fuel:'hybrid',gear:'auto',price:415000,nego:true,color:'black',photos:[2,0,3,4,5,6,7,1,8]},
- {id:'kia-picanto-2025',make:'Kia',model:'Picanto',type:'city',year:2025,fuel:'petrol',gear:'auto',tax:350,price:135000,firstHand:true,tradeIn:true,color:'grey',photos:[1,0,2,3,4,5,6]},
- {id:'bmw-serie-5-2016',make:'BMW',model:'Série 5',type:'sedan',year:2016,km:150000,fuel:'diesel',gear:'auto',price:223000,nego:true,firstHand:true,color:'black',photos:[0,1,2,3,4]},
- {id:'range-rover-sport-2014-blanc',make:'Land Rover',model:'Range Rover Sport',type:'suv',year:2014,fuel:'diesel',gear:'auto',cv:12,price:null,tradeIn:true,color:'white',notes:['excellent','fullOptions','ww'],photos:[0,1,2,3,5,4]},
- {id:'range-rover-sport-2014-noir',make:'Land Rover',model:'Range Rover Sport',type:'suv',year:2014,km:180000,fuel:'diesel',gear:'auto',price:230000,color:'black',photos:[0,1,4,2,3]},
- {id:'volkswagen-touareg-v6-tdi',make:'Volkswagen',model:'Touareg',trim:'V6 TDI',type:'suv',year:2016,km:150000,fuel:'diesel',gear:'auto',price:147000,tradeIn:true,color:'black',photos:[0,1,3,2,4,5]},
- {id:'dacia-duster-2021',make:'Dacia',model:'Duster',type:'suv',year:2021,fuel:'diesel',gear:'manual',price:173000,nego:true,color:'grey',notes:['startBtn','digitalAc'],photos:[1,0,2,3,4,6,5]},
- {id:'peugeot-208-2023',make:'Peugeot',model:'208',type:'city',year:2023,fuel:'diesel',gear:'manual',price:132000,nego:true,firstHand:true,color:'white',photos:[1,0,2,3]},
- {id:'dacia-sandero-stepway-2024',make:'Dacia',model:'Sandero Stepway',type:'city',year:2024,km:80000,gear:'manual',price:147000,nego:true,color:'silver',notes:['startBtn','epb'],photos:[1,0,2,3,4]},
- {id:'hyundai-accent-2021',make:'Hyundai',model:'Accent',type:'sedan',year:2021,fuel:'diesel',gear:'manual',cv:6,tax:700,price:129000,color:'silver',photos:[0,2,3,1,4,5]},
- {id:'citroen-berlingo-2018',make:'Citroën',model:'Berlingo',type:'van',year:2018,km:140000,price:123500,nego:true,color:'white',notes:['likeNew'],photos:[1,0,2,3,4,5,6]},
- {id:'volkswagen-polo-cross-2012',make:'Volkswagen',model:'Polo Cross',type:'city',year:2012,fuel:'diesel',gear:'auto',cv:6,tax:700,price:119000,tradeIn:true,color:'black',notes:['importedNew'],photos:[1,0,4,5,3]},
- {id:'kia-picanto-auto-2021',make:'Kia',model:'Picanto',type:'city',year:2021,fuel:'petrol',gear:'auto',tax:350,price:117000,color:'black',photos:[0,1,3,2,4,5]},
- {id:'mercedes-c220-2005',make:'Mercedes-Benz',model:'Classe C 220 CDI',type:'sedan',year:2005,customs:2015,fuel:'diesel',gear:'manual',price:107000,nego:true,color:'black',notes:['engine'],photos:[0,3,4,1,2,5]},
- {id:'kia-picanto-2022',make:'Kia',model:'Picanto',type:'city',year:2022,km:95000,price:103000,nego:true,color:'white',photos:[1,0,2,3,4,5]},
- {id:'ford-fiesta-2012',make:'Ford',model:'Fiesta',type:'city',year:2012,fuel:'petrol',gear:'manual',tax:350,price:77000,nego:true,color:'black',photos:[1,0,2,3,4]},
- {id:'renault-kangoo-2007',make:'Renault',model:'Kangoo dCi',type:'van',year:2007,fuel:'diesel',price:73000,nego:true,tradeIn:true,color:'beige',photos:[0,1,2,3]},
- {id:'yamaha-grizzly-700-2024',make:'Yamaha',model:'Grizzly 700',type:'quad',year:2024,hours:50,price:130000,nego:true,color:'blue',photos:[0,2,3,1]}
+ /* the 12 cars of the Khalid Auto shop on Avito (avito.ma/fr/boutique/khalid-auto), in the shop's order.
+    price:null = "Prix non spécifié" on Avito. origin: customs = Dédouanée, ww = WW au Maroc, importedNew = Importée neuve.
+    km:null on the 2014 Range Rover Sport and the 3008: Avito shows "190 km" / "180 km", most likely a typo, so it is not shown. */
+ {id:'volkswagen-golf-8-2022',make:'Volkswagen',model:'Golf 8',type:'city',year:2022,customs:2026,km:110000,fuel:'petrol',gear:'auto',cv:8,price:277000,firstHand:true,origin:'customs',color:'blue',notes:['alloy','gps','rearCam'],photos:[0,1,2]},
+ {id:'range-rover-sport-2019',make:'Land Rover',model:'Range Rover Sport',type:'suv',year:2019,km:130000,fuel:'diesel',gear:'auto',cv:12,price:415000,firstHand:true,origin:'ww',color:'white',photos:[0,3,1,2,4]},
+ {id:'volkswagen-golf-6-2012',make:'Volkswagen',model:'Golf 6',type:'city',year:2012,km:180000,fuel:'petrol',gear:'manual',cv:8,tax:650,price:93000,tradeIn:true,origin:'ww',color:'grey',photos:[1,0,2,3]},
+ {id:'range-rover-sport-2014',make:'Land Rover',model:'Range Rover Sport',type:'suv',year:2014,km:null,fuel:'diesel',gear:'auto',cv:12,price:243000,origin:'ww',color:'white',notes:['alloy','gps','sunroof','leather','parkSensors','rearCam'],photos:[0,3,5,1,4,2]},
+ {id:'hyundai-i10-2024',make:'Hyundai',model:'i10',type:'city',year:2024,km:60000,fuel:'petrol',gear:'auto',cv:6,price:null,origin:'ww',color:'grey',photos:[0,1,2,4,3]},
+ {id:'range-rover-sport-2015',make:'Land Rover',model:'Range Rover Sport',type:'suv',year:2015,km:180000,fuel:'diesel',gear:'auto',cv:12,price:null,origin:'ww',color:'black',photos:[2,4,0,1,3]},
+ {id:'land-rover-freelander-2013',make:'Land Rover',model:'Freelander',type:'suv',year:2013,km:190000,fuel:'diesel',gear:'auto',cv:8,price:null,origin:'ww',color:'black',photos:[0,2,1]},
+ {id:'renault-clio-2018',make:'Renault',model:'Clio',type:'city',year:2018,km:160000,fuel:'diesel',gear:'manual',cv:6,price:107000,origin:'ww',color:'white',photos:[0,1,3,2]},
+ {id:'peugeot-208-2018',make:'Peugeot',model:'208',type:'city',year:2018,km:170000,fuel:'diesel',gear:'manual',cv:6,price:113000,origin:'ww',notes:['fullOptions'],photos:[]},
+ {id:'hyundai-santa-fe-2016',make:'Hyundai',model:'Santa Fe',type:'suv',year:2016,km:180000,fuel:'diesel',gear:'auto',cv:8,price:169000,origin:'ww',color:'black',notes:['leather','ac','gps'],photos:[0,1,2,3,4,5]},
+ {id:'audi-sq5-2015',make:'Audi',model:'SQ5',trim:'Plus',type:'suv',year:2015,km:185000,fuel:'diesel',gear:'auto',cv:12,price:null,firstHand:true,origin:'importedNew',color:'black',notes:['alloy','sunroof','leather','gps','parkSensors','rearCam','cruise'],photos:[0,1,2,3,4,5]},
+ {id:'peugeot-3008-2019',make:'Peugeot',model:'3008',type:'suv',year:2019,km:null,fuel:'diesel',gear:'auto',cv:8,price:199000,tradeIn:true,origin:'ww',photos:[0]}
 ];
 CARS.forEach((c,i)=>{c.order=i;c.name=[c.make==='Land Rover'?'':c.make,c.model,c.trim||''].join(' ').replace(/\s+/g,' ').trim()});
 const byId=Object.fromEntries(CARS.map(c=>[c.id,c]));
-const img=(c,n,sm)=>`assets/cars/${c.id}-${n}${sm?'-sm':''}.webp`;
+const LOGO='assets/brand/khalid-auto-logo.webp';
+const img=(c,n,sm)=>n==null?LOGO:`assets/cars/${c.id}-${n}${sm?'-sm':''}.webp`;
 
 /* ---------- words (FR static text is read from the page itself) ---------- */
 const T={
@@ -50,16 +47,18 @@ fr:{
   all:'Tous',type:{city:'Citadine',sedan:'Berline',suv:'SUV & 4x4',van:'Ludospace',quad:'Quad'},
   fuel:{diesel:'Diesel',petrol:'Essence',hybrid:'Hybride essence'},
   gear:{manual:'Manuelle',auto:'Automatique'},gearS:{manual:'Manuelle',auto:'Auto'},
-  color:{black:'Noir',white:'Blanc',grey:'Gris',silver:'Gris argent',blue:'Bleu',beige:'Beige'},
+  color:{black:'Noir',white:'Blanc',grey:'Gris',silver:'Gris argent',blue:'Bleu nuit',beige:'Beige'},
   anyBudget:'Tous les budgets',anyGear:'Toutes',anyFuel:'Tous',
   budget:{b1:'Moins de 120 000',b2:'120 – 180 000',b3:'180 – 300 000',b4:'300 000 et plus'},
   budgetN:n=>n?`${n} véhicule${n>1?'s':''}`:'Aucun pour l\'instant',
   sort:{featured:'Sélection',priceAsc:'Prix croissant',priceDesc:'Prix décroissant',year:'Plus récentes',km:'Moins de km'},
   b:{firstHand:'Première main',tradeIn:'Reprise acceptée',nego:'Négociable',customs:y=>`Dédouanée ${y}`},
   photos:n=>`${n} photos`,
-  spec:{year:'Année',km:'Kilométrage',hours:'Utilisation',fuel:'Carburant',gear:'Boîte',cv:'Puissance fiscale',tax:'Vignette',customs:'Dédouanée en',color:'Couleur',type:'Catégorie'},
+  spec:{year:'Année',km:'Kilométrage',hours:'Utilisation',fuel:'Carburant',gear:'Boîte',cv:'Puissance fiscale',tax:'Vignette',customs:'Dédouanée en',origin:'Origine',color:'Couleur',type:'Catégorie'},
+  origin:{customs:'Dédouanée',ww:'WW au Maroc',importedNew:'Importée neuve'},
+  priceSub:'Prix de vente',noPhoto:'Photos sur demande',
   km:'km',h:'heures',cvU:'CV',perYear:'DH / an',
-  note:{excellent:'Excellent état',fullOptions:'Full options',ww:'Immatriculée WW au Maroc',startBtn:'Démarrage par bouton Start',digitalAc:'Climatisation digitale',epb:'Frein à main électrique',likeNew:'Comme neuve',engine:'Moteur en excellent état',importedNew:'Importée neuve',firstHand:'Première main',tradeIn:'Reprise de votre voiture acceptée'},
+  note:{excellent:'Excellent état',fullOptions:'Full options',ww:'Immatriculée WW au Maroc',startBtn:'Démarrage par bouton Start',digitalAc:'Climatisation digitale',epb:'Frein à main électrique',likeNew:'Comme neuve',engine:'Moteur en excellent état',importedNew:'Importée neuve',firstHand:'Première main',tradeIn:'Reprise de votre voiture acceptée',alloy:'Jantes aluminium',gps:'GPS',rearCam:'Caméra de recul',sunroof:'Toit ouvrant',leather:'Sièges cuir',parkSensors:'Radar de recul',cruise:'Régulateur de vitesse',ac:'Climatisation'},
   hlTitle:'Points forts',
   d:{wa:'Demander sur WhatsApp',call:'Appeler',share:'Partager',copied:'Lien copié',note:'WhatsApp s\'ouvre avec le nom de cette voiture. Nous répondons le jour même.'},
   wa:{hello:'Bonjour Khalid Auto, j\'ai une question.',search:'Bonjour Khalid Auto, je cherche une voiture : ',
@@ -79,7 +78,7 @@ ar:{
   'nav.stock':'المخزون','nav.services':'خدماتنا','nav.faq':'أسئلة','nav.contact':'اتصل بنا','nav.wa':'واتساب','nav.menu':'القائمة','nav.reprise':'استبدال سيارتي',
   'hero.title':'بيع.<br>شراء.<br><em>استبدال.</em>',
   'hero.lead':'سيارات مستعملة بثمن معروض في كل إعلان. اختر سيارتك هنا، جربها في المعرض، ويمكنك استبدال سيارتك القديمة إن أردت.',
-  'hero.budget':'ميزانيتك','hero.imgAlt':'رينج روفر إيفوك بيضاء في معرض خالد أوطو','hero.pick':'اختيارنا',
+  'hero.budget':'ميزانيتك','hero.imgAlt':'رينج روفر سبورت بيضاء في معرض خالد أوطو','hero.pick':'اختيارنا',
   'band.stock':'سيارة في المخزون','band.from':'درهم، أقل ثمن','band.makes':'علامة، من السيارة الصغيرة إلى الدفع الرباعي','band.services':'خدمات: بيع، شراء، استبدال، إيداع',
   'stock.eyebrow':'في المعرض الآن','stock.title':'المخزون','stock.lead':'اضغط على أي إعلان لرؤية كل الصور والمواصفات. زر واتساب في كل إعلان يرسل اسم السيارة مع رسالتك.',
   'f.search':'بحث','f.searchPh':'العلامة، الطراز، اللون…','f.type':'الفئة','f.budget':'الميزانية','f.gear':'ناقل الحركة','f.fuel':'الوقود','f.sort':'الترتيب','f.clear':'مسح الفلاتر',
@@ -116,9 +115,11 @@ ar:{
   sort:{featured:'اختيارنا',priceAsc:'الأرخص أولاً',priceDesc:'الأغلى أولاً',year:'الأحدث',km:'أقل كيلومترات'},
   b:{firstHand:'اليد الأولى',tradeIn:'نقبل الاستبدال',nego:'قابل للتفاوض',customs:y=>`مجمركة ${y}`},
   photos:n=>`${n} صور`,
-  spec:{year:'السنة',km:'الكيلومترات',hours:'الاستعمال',fuel:'الوقود',gear:'ناقل الحركة',cv:'القوة الجبائية',tax:'الضريبة السنوية',customs:'تاريخ الجمركة',color:'اللون',type:'الفئة'},
+  spec:{year:'السنة',km:'الكيلومترات',hours:'الاستعمال',fuel:'الوقود',gear:'ناقل الحركة',cv:'القوة الجبائية',tax:'الضريبة السنوية',customs:'تاريخ الجمركة',origin:'الأصل',color:'اللون',type:'الفئة'},
+  origin:{customs:'مجمركة',ww:'WW في المغرب',importedNew:'مستوردة جديدة'},
+  priceSub:'ثمن البيع',noPhoto:'الصور عند الطلب',
   km:'كلم',h:'ساعة',cvU:'حصان',perYear:'درهم / سنة',
-  note:{excellent:'حالة ممتازة',fullOptions:'كاملة الكماليات',ww:'ترقيم WW في المغرب',startBtn:'تشغيل بزر Start',digitalAc:'مكيف رقمي',epb:'فرامل يد كهربائية',likeNew:'كأنها جديدة',engine:'المحرك في حالة ممتازة',importedNew:'مستوردة جديدة',firstHand:'اليد الأولى',tradeIn:'نقبل استبدال سيارتك'},
+  note:{excellent:'حالة ممتازة',fullOptions:'كاملة الكماليات',ww:'ترقيم WW في المغرب',startBtn:'تشغيل بزر Start',digitalAc:'مكيف رقمي',epb:'فرامل يد كهربائية',likeNew:'كأنها جديدة',engine:'المحرك في حالة ممتازة',importedNew:'مستوردة جديدة',firstHand:'اليد الأولى',tradeIn:'نقبل استبدال سيارتك',alloy:'جنوط ألمنيوم',gps:'نظام GPS',rearCam:'كاميرا خلفية',sunroof:'سقف بانورامي',leather:'مقاعد جلدية',parkSensors:'رادار خلفي',cruise:'مثبت السرعة',ac:'مكيف'},
   hlTitle:'المميزات',
   d:{wa:'اسأل عبر واتساب',call:'اتصل',share:'مشاركة',copied:'تم نسخ الرابط',note:'يفتح واتساب مع اسم هذه السيارة. نرد في نفس اليوم.'},
   wa:{hello:'السلام عليكم خالد أوطو، عندي سؤال.',search:'السلام عليكم خالد أوطو، أبحث عن سيارة: ',
@@ -138,7 +139,7 @@ en:{
   'nav.stock':'Stock','nav.services':'Services','nav.faq':'FAQ','nav.contact':'Contact','nav.wa':'WhatsApp','nav.menu':'Menu','nav.reprise':'Trade in my car',
   'hero.title':'Sell.<br>Buy.<br><em>Trade in.</em>',
   'hero.lead':'Used cars with the price on every listing. Spot it here, test-drive it at the showroom, and trade in your old car if you like.',
-  'hero.budget':'Your budget','hero.imgAlt':'White Range Rover Evoque in the Khalid Auto showroom','hero.pick':'Our pick',
+  'hero.budget':'Your budget','hero.imgAlt':'White Range Rover Sport in the Khalid Auto showroom','hero.pick':'Our pick',
   'band.stock':'vehicles in stock','band.from':'DH, the lowest price','band.makes':'makes, from city cars to 4x4s','band.services':'services: sale, purchase, trade-in, consignment',
   'stock.eyebrow':'In the showroom now','stock.title':'The stock','stock.lead':'Tap a listing to see every photo and the full spec. Questions? The WhatsApp button on each listing sends the car\'s name with your message.',
   'f.search':'Search','f.searchPh':'Make, model, colour…','f.type':'Type','f.budget':'Budget','f.gear':'Gearbox','f.fuel':'Fuel','f.sort':'Sort','f.clear':'Clear filters',
@@ -175,9 +176,11 @@ en:{
   sort:{featured:'Our order',priceAsc:'Price, low to high',priceDesc:'Price, high to low',year:'Newest',km:'Lowest mileage'},
   b:{firstHand:'First owner',tradeIn:'Trade-in accepted',nego:'Negotiable',customs:y=>`Cleared ${y}`},
   photos:n=>`${n} photos`,
-  spec:{year:'Year',km:'Mileage',hours:'Usage',fuel:'Fuel',gear:'Gearbox',cv:'Tax horsepower',tax:'Road tax',customs:'Customs cleared',color:'Colour',type:'Type'},
+  spec:{year:'Year',km:'Mileage',hours:'Usage',fuel:'Fuel',gear:'Gearbox',cv:'Tax horsepower',tax:'Road tax',customs:'Customs cleared',origin:'Origin',color:'Colour',type:'Type'},
+  origin:{customs:'Customs cleared',ww:'WW plates in Morocco',importedNew:'Imported new'},
+  priceSub:'Sale price',noPhoto:'Photos on request',
   km:'km',h:'hours',cvU:'CV',perYear:'DH / year',
-  note:{excellent:'Excellent condition',fullOptions:'Full options',ww:'WW plates in Morocco',startBtn:'Push-button start',digitalAc:'Digital climate control',epb:'Electric parking brake',likeNew:'Like new',engine:'Engine in excellent condition',importedNew:'Imported new',firstHand:'First owner',tradeIn:'Trade-in of your car accepted'},
+  note:{excellent:'Excellent condition',fullOptions:'Full options',ww:'WW plates in Morocco',startBtn:'Push-button start',digitalAc:'Digital climate control',epb:'Electric parking brake',likeNew:'Like new',engine:'Engine in excellent condition',importedNew:'Imported new',firstHand:'First owner',tradeIn:'Trade-in of your car accepted',alloy:'Alloy wheels',gps:'GPS navigation',rearCam:'Rear camera',sunroof:'Sunroof',leather:'Leather seats',parkSensors:'Rear parking sensors',cruise:'Cruise control',ac:'Air conditioning'},
   hlTitle:'Highlights',
   d:{wa:'Ask on WhatsApp',call:'Call',share:'Share',copied:'Link copied',note:'WhatsApp opens with this car\'s name. We reply the same day.'},
   wa:{hello:'Hello Khalid Auto, I have a question.',search:'Hello Khalid Auto, I\'m looking for a car: ',
@@ -241,7 +244,7 @@ function match(c){
   if(F.gear&&c.gear!==F.gear)return false;
   if(F.fuel&&c.fuel!==F.fuel)return false;
   if(F.q){
-    const hay=[c.name,c.make,c.year,c.customs,t('type')[c.type],T.fr.type[c.type],c.fuel&&t('fuel')[c.fuel],c.gear&&t('gear')[c.gear],t('color')[c.color],T.fr.color[c.color],T.en.color[c.color]].join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+    const hay=[c.name,c.make,c.year,c.customs,t('type')[c.type],T.fr.type[c.type],c.fuel&&t('fuel')[c.fuel],c.gear&&t('gear')[c.gear],c.color&&t('color')[c.color],c.color&&T.fr.color[c.color],c.color&&T.en.color[c.color]].filter(Boolean).join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
     const words=F.q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/\s+/).filter(Boolean);
     if(!words.every(w=>hay.includes(w)))return false;
   }
@@ -281,17 +284,17 @@ function card(c){
   const alt=`${c.name} ${c.year}`;
   return `<a class="car" href="#voiture-${c.id}" data-id="${c.id}">
     <div class="car-media">
-      <img src="${img(c,c.photos[0],1)}" alt="${esc(alt)}" loading="lazy" decoding="async">
+      <img src="${img(c,c.photos[0],1)}" alt="${esc(alt)}" loading="lazy" decoding="async"${c.photos.length?'':' class="nophoto"'}>
       ${c.photos[1]!=null?`<img class="alt" src="${img(c,c.photos[1],1)}" alt="" loading="lazy" decoding="async">`:''}
       <div class="badges">${badges(c)}</div>
-      <span class="photos-n">${esc(t('photos')(c.photos.length))}</span>
+      <span class="photos-n">${esc(c.photos.length?t('photos')(c.photos.length):t('noPhoto'))}</span>
     </div>
     <div class="car-body">
       <p class="car-make">${esc(c.make)} · ${esc(t('type')[c.type])}</p>
       <h3 class="car-name">${esc(c.model)}${c.trim?' '+esc(c.trim):''}</h3>
       <ul class="car-specs">${specList(c).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
       <div class="car-foot">
-        <p class="price${c.price?'':' ask'}" style="margin:0"><b>${c.price?`${num(c.price)}<small>${esc(t('dh'))}</small>`:esc(t('ask'))}</b><span>${esc(c.price?(c.nego?t('nego'):t('fixed')):t('askSub'))}</span></p>
+        <p class="price${c.price?'':' ask'}" style="margin:0"><b>${c.price?`${num(c.price)}<small>${esc(t('dh'))}</small>`:esc(t('ask'))}</b><span>${esc(c.price?(c.nego?t('nego'):t('priceSub')):t('askSub'))}</span></p>
         <span class="car-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
       </div>
     </div>
@@ -322,7 +325,7 @@ function renderStatic(){
   $('#bCount').textContent=CARS.length;
   $('#bFrom').textContent=num(Math.min(...priced.map(c=>c.price)));
   $('#bMakes').textContent=new Set(CARS.map(c=>c.make)).size;
-  const h=byId['range-rover-evoque-2021'];
+  const h=byId['range-rover-sport-2014'];
   $('#heroTagName').textContent=h.model;
   $('#heroTagMeta').textContent=t('heroMeta')(h.year,kmTxt(h));
   $('#heroTagPrice').textContent=priceTxt(h);
@@ -334,7 +337,7 @@ function renderStatic(){
   $('#addr').innerHTML=CFG.address?esc(CFG.address):`<a href="${waLink(t('wa').hello)}" target="_blank" rel="noopener" style="direction:inherit">${esc(t('addrAsk'))}</a>`;
   const hrs=CFG.hours[lang]||CFG.hours.fr;$('#hoursRow').hidden=!hrs;$('#hours').textContent=hrs||'';
   $('#mapsBtn').hidden=!CFG.mapsUrl;if(CFG.mapsUrl)$('#mapsBtn').href=CFG.mapsUrl;
-  $('#igGrid').innerHTML=['volkswagen-tiguan-r-line-2021','range-rover-evoque-2021','bmw-serie-5-2016','range-rover-sport-2014-blanc','kia-picanto-2025','yamaha-grizzly-700-2024']
+  $('#igGrid').innerHTML=['range-rover-sport-2019','audi-sq5-2015','volkswagen-golf-8-2022','range-rover-sport-2014','hyundai-santa-fe-2016','range-rover-sport-2015']
     .map(id=>{const c=byId[id];return `<img src="${img(c,c.photos[0],1)}" alt="" loading="lazy">`}).join('');
   $('#year').textContent=new Date().getFullYear();
   const vc=$('#vCar'),cur=vc.value;
@@ -350,17 +353,19 @@ const dlg=$('#carDlg'),track=$('#galTrack'),thumbs=$('#galThumbs');
 let openId=null,galIdx=0,pushed=false;
 const EMBED=(()=>{try{return window.top!==window}catch(e){return true}})();
 function fillDialog(c,start=0){
-  track.innerHTML=c.photos.map((n,i)=>`<figure><img src="${img(c,n)}" alt="${esc(c.name)} ${c.year}, photo ${i+1}" ${i>1?'loading="lazy"':''} decoding="async"></figure>`).join('');
-  thumbs.innerHTML=c.photos.map((n,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${img(c,n,1)}" alt="" loading="lazy"></button>`).join('');
+  const ph=c.photos.length?c.photos:[null];
+  document.querySelector('.gal').classList.toggle('single',ph.length<2);
+  track.innerHTML=ph.map((n,i)=>`<figure${n==null?' class="nophoto"':''}><img src="${img(c,n)}" alt="${esc(c.name)} ${c.year}, photo ${i+1}" ${i>1?'loading="lazy"':''} decoding="async"></figure>`).join('');
+  thumbs.innerHTML=(c.photos.length>1?c.photos:[]).map((n,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${img(c,n,1)}" alt="" loading="lazy"></button>`).join('');
   const s=t('spec'),rows=[
     [s.year,c.year],[c.hours!=null?s.hours:s.km,kmTxt(c)],[s.fuel,c.fuel&&t('fuel')[c.fuel]],[s.gear,c.gear&&t('gear')[c.gear]],
-    [s.cv,c.cv&&`${c.cv} ${t('cvU')}`],[s.tax,c.tax&&`${num(c.tax)} ${t('perYear')}`],[s.customs,c.customs],[s.color,t('color')[c.color]],[s.type,t('type')[c.type]]
+    [s.cv,c.cv&&`${c.cv} ${t('cvU')}`],[s.tax,c.tax&&`${num(c.tax)} ${t('perYear')}`],[s.customs,c.customs],[s.origin,c.origin&&t('origin')[c.origin]],[s.color,c.color&&t('color')[c.color]],[s.type,t('type')[c.type]]
   ].filter(r=>r[1]);
   const notes=[...(c.firstHand?['firstHand']:[]),...(c.notes||[]),...(c.tradeIn?['tradeIn']:[])];
   $('#dInfo').innerHTML=`
     <p class="car-make">${esc(c.make)} · ${esc(t('type')[c.type])}</p>
     <h2 class="d3" id="dTitle">${esc(c.model)}${c.trim?' '+esc(c.trim):''} <span style="color:var(--mut)">${c.year}</span></h2>
-    <div class="dprice"><b>${c.price?`${num(c.price)}<small>${esc(t('dh'))}</small>`:esc(t('ask'))}</b>${c.price?`<span class="badge">${esc(c.nego?t('nego'):t('fixed'))}</span>`:''}</div>
+    <div class="dprice"><b>${c.price?`${num(c.price)}<small>${esc(t('dh'))}</small>`:esc(t('ask'))}</b>${c.price&&c.nego?`<span class="badge">${esc(t('nego'))}</span>`:''}</div>
     <dl class="spec">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}${rows.length%2?'<div aria-hidden="true"></div>':''}</dl>
     ${notes.length?`<div><p class="car-make" style="margin-bottom:10px">${esc(t('hlTitle'))}</p><ul class="hl">${notes.map(n=>`<li><svg class="ic"><use href="#i-check"/></svg>${esc(t('note')[n])}</li>`).join('')}</ul></div>`:''}
     <div class="dcta">
@@ -480,6 +485,17 @@ const nav=$('#nav'),menuBtn=$('#menuBtn'),mMenu=$('#mMenu');
 const setMenu=o=>{menuBtn.setAttribute('aria-expanded',String(o));mMenu.hidden=!o;document.documentElement.style.overflow=o?'hidden':''};
 menuBtn.addEventListener('click',()=>setMenu(menuBtn.getAttribute('aria-expanded')!=='true'));
 mMenu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+/* in-page links glide here rather than through CSS scroll-behavior (which would also slow down ScrollTrigger's own
+   measuring jumps and misplace the contact layers). Car links (#voiture-…) open the viewer instead; #contact is
+   handled below while the layers are stacked, to land on the booking card. */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;
+  const href=a.getAttribute('href');if(href==='#'||href.startsWith('#voiture-'))return;
+  if(href==='#contact'&&stackSec.classList.contains('is-stacked'))return;
+  const el=document.getElementById(href.slice(1));if(!el)return;
+  e.preventDefault();
+  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!mMenu.hidden)setMenu(false)});
 /* header: border once scrolled, and the link of the section in the middle of the screen is marked (none over the hero) */
 function navState(){nav.classList.toggle('scrolled',scrollY>8);
@@ -493,19 +509,20 @@ if('IntersectionObserver' in window){
   $$('.rv').forEach(el=>rv.observe(el));
 }else $$('.rv').forEach(el=>el.classList.add('in'));
 
-/* ---------- contact: pinned stack of layers (same mechanic as before) ----------
-   Each card slides up over the last; earlier cards step back into a stack. */
+/* ---------- contact: pinned stack of layers, ported from Aurea Premium Cars (live site) ----------
+   Aurea's code, unchanged except: the progress label comes from the translations (t), and the page re-measures
+   after the stock grid or the FAQ change height (Aurea does the same for its FAQ). */
+/* visit cards: pinned stack. Each card slides up over the last, earlier cards shrink back into a stack. */
 const stackSec=$('.stack-sec'),scards=$$('.scard'),sdots=$('#sdots'),sLabel=$('#stackLabel');
 sdots.innerHTML=scards.map((c,i)=>`<button class="sdot" type="button" tabindex="-1" data-i="${i}"></button>`).join('');
-let stackST=null,stackTL=null,stepNow=-1,curStep=0;
-function setStep(i){if(i===stepNow)return;stepNow=i;curStep=i;$$('.sdot',sdots).forEach((d,j)=>d.classList.toggle('on',j===i));sLabel.textContent=t(scards[i].dataset.labelKey)}
-const settle=(tl,c,at,dur=.5,fade=true)=>tl.fromTo([$('.scard-visual',c),$('.scard-copy',c)],{autoAlpha:fade?0:1,y:22},{autoAlpha:1,y:0,ease:'power2.out',duration:dur,stagger:.08},at);
-/* a card sliding into the stack keeps its photo solid; only its text settles in as it lands */
-const settleCopy=(tl,c,at,dur=.5)=>tl.fromTo($('.scard-copy',c),{autoAlpha:0,y:22},{autoAlpha:1,y:0,ease:'power2.out',duration:dur},at);
-/* covered cards are shaded, not faded: on the light page a faded card turns into a grey ghost,
-   a shaded one still reads as a solid layer behind the front card */
-scards.forEach(c=>{const s=document.createElement('span');s.className='scard-shade';s.setAttribute('aria-hidden','true');c.append(s)});
-const shadeOf=d=>[0,.5,.72][Math.min(d,2)];
+let stackST=null,stackTL=null;
+/* runs on every scroll frame, so it only touches the page when the card actually changes */
+let stepNow=-1,curStep=0;
+const setStep=i=>{if(i===stepNow)return;stepNow=i;curStep=i;$$('.sdot',sdots).forEach((d,j)=>d.classList.toggle('on',j===i));sLabel.textContent=t(scards[i].dataset.labelKey)};
+/* a card's content (its visual and its text, each as one block) settles in: fades up a short way.
+   Moving whole blocks, not every line, keeps the text steady while the card itself travels. */
+const settle=(tl,c,at,dur=.5)=>tl.fromTo([$('.scard-visual',c),$('.scard-copy',c)],{autoAlpha:0,y:22},{autoAlpha:1,y:0,ease:'power2.out',duration:dur,stagger:.08},at);
+/* each card's text goes into one block, so it can be shrunk as a whole when a short screen can't fit it */
 $$('.scard-copy').forEach(c=>{const w=document.createElement('div');w.className='scard-fit';while(c.firstChild)w.append(c.firstChild);c.append(w)});
 function fitCards(){
   scards.forEach(c=>{
@@ -515,67 +532,84 @@ function fitCards(){
     if(need>room)fit.style.zoom=Math.max(.7,room/need).toFixed(3);
   });
 }
-/* one card change per 520px of scrolling */
-const STEP=520;
+/* one card change per 600px of scrolling: about six notches of a normal mouse wheel, whatever the screen size */
+const STEP=600;
 
 /* first paint */
 captureFR();
 const qs=new URLSearchParams(location.search).get('lang');
 setLang(qs||store.get('ka-lang')||'fr',false);
 route();
+setStep(0);
 
-/* Scroll motion starts as soon as this (deferred) script runs, not on window load: load waits for every photo,
-   and on a slow connection a visitor could reach the contact section before the layers were even set up. */
-(function initMotion(){
-  if(!(window.gsap&&window.ScrollTrigger)){$$('.rv').forEach(el=>el.classList.add('in'));return}
+if(window.gsap&&window.ScrollTrigger){
   gsap.registerPlugin(ScrollTrigger);
-  gsap.matchMedia().add({desk:'(min-width: 900px) and (min-height: 560px)',list:'(max-width: 899px), (max-height: 559px)'},ctx=>{
+  /* one matchMedia for both layouts, so the old layout is fully reverted before the new one is built */
+  gsap.matchMedia().add({desk:'(min-width: 900px) and (min-height: 520px)',list:'(max-width: 899px), (max-height: 519px)'},ctx=>{
     if(ctx.conditions.desk){
       stackSec.classList.add('is-stacked');
-      const n=scards.length,HOLD=.3,pin=$('.stack-pin',stackSec),stack=$('#stack'),run=Math.round((n-1+HOLD)*STEP);
+      const n=scards.length,HOLD=.5,pin=$('.stack-pin',stackSec),stack=$('#stack'),run=Math.round((n-1+HOLD)*STEP);
+      /* the frame is held by CSS position:sticky, not pinned by script: the browser keeps it still on its own scrolling
+         thread, so it can never overshoot by a few pixels and snap back when the pin locks or lets go.
+         The section is made exactly one scroll run taller than the frame. */
       stackSec.style.setProperty('--run',run+'px');
+      /* waiting cards are parked with their top edge just below the pinned frame, which clips them */
       const parked=()=>pin.clientHeight-(stack.getBoundingClientRect().top-pin.getBoundingClientRect().top)+24;
       scards.forEach((c,i)=>gsap.set(c,{zIndex:i+1}));
-      const settleNow=self=>{const tw=self.getTween&&self.getTween();if(tw)tw.progress(1)};
+      /* when the section releases (or is left from the top), finish the smoothing at once, so the last card is fully in
+         place as the section scrolls away, instead of still catching up while it moves */
+      const settleNow=self=>{const t=self.getTween&&self.getTween();if(t)t.progress(1)};
       stackTL=gsap.timeline({defaults:{duration:1,ease:'power2.inOut',force3D:true},scrollTrigger:{
-        trigger:stackSec,start:'top top',end:'+='+run,scrub:1,invalidateOnRefresh:true,onLeave:settleNow,onLeaveBack:settleNow,
+        trigger:stackSec,start:'top top',end:'+='+run,
+        scrub:1,invalidateOnRefresh:true,onLeave:settleNow,onLeaveBack:settleNow,
         onUpdate:()=>setStep(Math.min(n-1,Math.round(stackTL.time())))}});
       stackST=stackTL.scrollTrigger;
-      settle(gsap.timeline({scrollTrigger:{trigger:stackSec,start:'top 75%',end:'top 25%',scrub:true}}),scards[0],0,1,false);
-      /* how far a covered layer steps up: 22px on tall screens, less on short ones (re-measured on resize) */
-      const step=()=>Math.max(14,Math.min(22,Math.round(innerHeight/40)));
-      const back=d=>{d=Math.min(d,2);return {scale:1-d*.04,y:()=>-d*step()}};
+      /* the first card's content settles as the section arrives; tied 1:1 to the scrollbar (no smoothing lag),
+         so it is always finished before the pin locks and nothing moves inside the first layer afterwards */
+      settle(gsap.timeline({scrollTrigger:{trigger:stackSec,start:'top 75%',end:'top 25%',scrub:true}}),scards[0],0,1);
+      /* how far back a card sits once `depth` cards cover it; capped at 2 so only two edges ever show.
+         Every move has explicit start and end values, so a re-measure mid-scroll can never knock a card out of place. */
+      const back=depth=>{const d=Math.min(depth,2);return {scale:1-d*.045,y:-d*16}};
       const later={immediateRender:false};
       for(let i=1;i<n;i++){
         const at=i-1;
-        stackTL.fromTo(scards[i],{y:parked,scale:1},{y:0,scale:1,snap:'y'},at);
-        for(let j=0;j<i;j++){
-          stackTL.fromTo(scards[j],{...back(i-1-j)},{...back(i-j),...later,snap:'y'},at);
-          stackTL.fromTo($('.scard-shade',scards[j]),{opacity:shadeOf(i-1-j)},{opacity:shadeOf(i-j),...later},at);
-        }
-        settleCopy(stackTL,scards[i],at+.5);
+        /* snap:'y' keeps every card on whole pixels: at zoom levels like 110% or 125% a card between pixels makes its text shimmer */
+        stackTL.fromTo(scards[i],{y:parked,scale:1},{y:0,scale:1,snap:'y'},at);         /* glide up over the previous card */
+        /* immediateRender belongs with the end values: with the start values it is ignored, and every later step would paint
+           its start pose at once, so the section opened with the second card already on top until the first scroll fixed it */
+        for(let j=0;j<i;j++)stackTL.fromTo(scards[j],{...back(i-1-j)},{...back(i-j),...later,snap:'y'},at);   /* earlier cards step back */
+        stackTL.fromTo($('.scard-in',scards[i-1]),{opacity:1},{opacity:.3,...later},at);           /* the covered card dims */
+        settle(stackTL,scards[i],at+.5);                                        /* text lands as the card does */
       }
-      stackTL.to({},{duration:HOLD});
-      stackST.refresh();fitCards();
+      stackTL.to({},{duration:HOLD});                                           /* hold on the last card, then the section releases */
+      stackST.refresh();                                                        /* measure again now the timeline is complete */
+      fitCards();
       return ()=>{stackSec.classList.remove('is-stacked');stackSec.style.removeProperty('--run');stackST=null;stackTL=null};
     }
+    /* tablets, phones and very short windows: cards sit in a list, each settles as it scrolls into view */
     fitCards();
-    scards.forEach(c=>settle(gsap.timeline({scrollTrigger:{trigger:c,start:'top 88%',end:'top 45%',scrub:1}}),c,0,1,false));
+    scards.forEach(c=>settle(gsap.timeline({scrollTrigger:{trigger:c,start:'top 88%',end:'top 45%',scrub:1}}),c,0,1));
   });
   ScrollTrigger.addEventListener('refresh',fitCards);
-  /* The layers are driven by scroll positions measured once. Anything that changes the page height above them
-     (photos arriving, fonts, opening an FAQ answer, filtering the stock, switching language) would leave those
-     positions stale: the section then pins while the cards do not move. So re-measure whenever the height changes. */
-  let lastH=document.body.scrollHeight,remeasure=0;
-  const onHeight=()=>{const h=document.body.scrollHeight;if(h===lastH)return;lastH=h;clearTimeout(remeasure);remeasure=setTimeout(()=>ScrollTrigger.refresh(),120)};
-  if('ResizeObserver' in window)new ResizeObserver(onHeight).observe(document.body);
-  document.addEventListener('toggle',onHeight,true);
-  document.addEventListener('ka:layout',onHeight);
+  /* new fonts change text heights: re-measure once they (and the photos) are in, so the pin starts exactly at the section */
   if(document.fonts)document.fonts.ready.then(()=>ScrollTrigger.refresh());
   addEventListener('load',()=>ScrollTrigger.refresh());
-})();
+  /* opening FAQ rows or filtering the stock changes the page height, so the pinned section re-measures once things settle */
+  let layoutRefresh=0;
+  const remeasure=()=>{clearTimeout(layoutRefresh);layoutRefresh=setTimeout(()=>ScrollTrigger.refresh(),450)};
+  $$('.faq details').forEach(d=>d.addEventListener('toggle',remeasure));
+  document.addEventListener('ka:layout',remeasure);
+}
+/* card i is fully in at timeline time i; the last card is fully rolled out at the end */
 const stepY=i=>stackST?stackST.start+(stackST.end-stackST.start)*(i===scards.length-1?1:i/stackTL.duration()):null;
 sdots.addEventListener('click',e=>{const d=e.target.closest('[data-i]');if(d&&stackST)scrollTo({top:stepY(+d.dataset.i),behavior:'smooth'})});
 /* links to #contact land on the booking card, not the first card */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contact"]');if(!a||!stackST)return;e.preventDefault();setMenu(false);scrollTo({top:stepY(scards.length-1)-2,behavior:'smooth'})});
+
+/* while the page is scrolling, the layer cards ignore the mouse: with the wheel the cursor stays still while the cards slide
+   under it, and every hover on/off would redraw a whole card with its big soft shadow. Hover comes back as soon as you stop. */
+(()=>{
+  const root=document.documentElement;let t=0;
+  addEventListener('scroll',()=>{if(!t)root.classList.add('scrolling');clearTimeout(t);t=setTimeout(()=>{root.classList.remove('scrolling');t=0},180)},{passive:true});
+})();
 })();
