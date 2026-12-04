@@ -110,7 +110,7 @@
       <h2 class="d3 rv" id="teamTitle" data-i18n="team.title">L'équipe qui vous accueille</h2>
       <ul class="team-list">
         <li class="rv"><h3 class="d4" data-i18n="team.1n">M. Badr</h3><p data-i18n="team.1r">Expert et conseiller automobile</p><a class="team-tel" id="badrTel"></a><a class="link-arrow" data-wa="wa.advice" data-wa-to="badr" target="_blank" rel="noopener"><span data-i18n="team.1a">Demander un conseil</span><svg class="ic"><use href="#i-arrow"/></svg></a></li>
-        <li class="rv"><h3 class="d4" data-i18n="team.2n">M. Khalid</h3><p data-i18n="team.2r">Directeur général</p></li>
+        <li class="rv"><h3 class="d4" data-i18n="team.2n">M. Khalid</h3><p data-i18n="team.2r">Directeur général</p><a class="team-tel" id="khalidTel"></a></li>
         <li class="rv"><h3 class="d4" data-i18n="team.3n">Brahim</h3><p data-i18n="team.3r">Commercial</p></li>
         <li class="rv"><h3 class="d4" data-i18n="team.4n">Zakaria</h3><p data-i18n="team.4r">Mécanique</p></li>
       </ul>
@@ -326,6 +326,14 @@
 </footer>
 
 <a class="wa-float" data-wa="wa.hello" target="_blank" rel="noopener" data-i18n-aria="nav.wa" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+
+<dialog id="waDlg" aria-labelledby="waTitle">
+  <div class="wa-pick">
+    <div class="wa-pick-top"><h2 class="d4" id="waTitle" data-i18n="pick.title">Qui contacter ?</h2><button class="icon-btn" type="button" data-wa-close data-i18n-aria="d.close" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <a class="wa-opt" id="waMain" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span><b>Khalid Auto</b><small id="waMainNo"></small></span></a>
+    <a class="wa-opt" id="waBadr" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg><span><b data-i18n="team.1n">M. Badr</b><small id="waBadrNo"></small></span></a>
+  </div>
+</dialog>
 
 <dialog id="carDlg" aria-labelledby="dTitle">
   <div class="dlg">

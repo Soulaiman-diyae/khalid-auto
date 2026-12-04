@@ -82,7 +82,7 @@ ar:{
   'hero.lead':'لسنا الوحيدين في المغرب، لكننا الأفضل. أثمنة لن تجد أرخص منها في أي مكان، وسيارات مختارة بعناية، واستبدال لسيارتك القديمة بأفضل ثمن. تواصل معنا الآن وستحصل على صفقة العمر.',
   'hero.budget':'ميزانيتك، وأفضل ثمن عندنا','hero.imgAlt':'رينج روفر سبورت بيضاء رائعة في معرض خالد أوطو','hero.pick':'جوهرتنا',
   'band.stock':'سيارة رائعة في المخزون','band.from':'درهم، أرخص ثمن في المغرب','band.makes':'علامة، من السيارة الصغيرة إلى الدفع الرباعي، والاختيار لك','band.services':'خدمات، من البيع إلى الصيانة، وكلها بأفضل ثمن','band.years':'سنوات من الخبرة',
-  'team.title':'الفريق الذي يستقبلك','team.1n':'السيد بدر','team.1r':'خبير ومستشار السيارات','team.1a':'اطلب استشارة','team.2n':'السيد خالد','team.2r':'المدير العام','team.3n':'إبراهيم','team.3r':'القسم التجاري','team.4n':'زكرياء','team.4r':'الميكانيك',
+  'pick.title':'بمن تريد الاتصال؟','team.title':'الفريق الذي يستقبلك','team.1n':'السيد بدر','team.1r':'خبير ومستشار السيارات','team.1a':'اطلب استشارة','team.2n':'السيد خالد','team.2r':'المدير العام','team.3n':'إبراهيم','team.3r':'القسم التجاري','team.4n':'زكرياء','team.4r':'الميكانيك',
   'stock.eyebrow':'في المعرض الآن: صفقات لا تفوّتها','stock.title':'أفضل مخزون في المغرب','stock.lead':'أفضل السيارات بأفضل الأثمنة، ولن تجد أرخص منها. اضغط على أي إعلان لرؤية كل الصور والمواصفات. أعجبتك سيارة؟ زر واتساب في كل إعلان يرسل اسم السيارة مع رسالتك، فتواصل معنا بسرعة لتظفر بالصفقة.',
   'f.search':'بحث','f.searchPh':'العلامة، الطراز، اللون…','f.type':'الفئة','f.budget':'الميزانية','f.gear':'ناقل الحركة','f.fuel':'الوقود','f.sort':'الترتيب','f.clear':'مسح الفلاتر',
   'f.emptyT':'لم تجد سيارة أحلامك بعد؟','f.emptyP':'أخبرنا بما تبحث عنه ونجده لك بأفضل ثمن، وتصلنا سيارات رائعة جديدة كل أسبوع.','f.emptyBtn':'ابحثوا لي عن أفضل صفقة',
@@ -147,7 +147,7 @@ en:{
   'hero.lead':'We are not the only ones in Morocco, but we are the best. Prices so low you will never find better anywhere else, hand-picked cars, and the best trade-in on your old one. Get in touch today and grab the deal of a lifetime.',
   'hero.budget':'Your budget, our best price','hero.imgAlt':'Stunning white Range Rover Sport in the Khalid Auto showroom','hero.pick':'Our crown jewel',
   'band.stock':'dream cars in stock','band.from':'DH, the lowest price in Morocco','band.makes':'makes, from city cars to 4x4s, something for everyone','band.services':'services, from sale to maintenance, all at the best price','band.years':'years of experience',
-  'team.title':'The team that welcomes you','team.1n':'Mr. Badr','team.1r':'Car expert and advisor','team.1a':'Ask for advice','team.2n':'Mr. Khalid','team.2r':'CEO','team.3n':'Brahim','team.3r':'Sales','team.4n':'Zakaria','team.4r':'Mechanics',
+  'pick.title':'Choose a contact','team.title':'The team that welcomes you','team.1n':'Mr. Badr','team.1r':'Car expert and advisor','team.1a':'Ask for advice','team.2n':'Mr. Khalid','team.2r':'CEO','team.3n':'Brahim','team.3r':'Sales','team.4n':'Zakaria','team.4r':'Mechanics',
   'stock.eyebrow':'In the showroom now: deals you can\'t miss','stock.title':'The best stock in Morocco','stock.lead':'The best cars at the best prices, and you will not find cheaper anywhere. Tap a listing to see every photo and the full spec. Fallen for one? The WhatsApp button on each listing sends the car\'s name with your message, so contact us fast and grab the deal.',
   'f.search':'Search','f.searchPh':'Make, model, colour…','f.type':'Type','f.budget':'Budget','f.gear':'Gearbox','f.fuel':'Fuel','f.sort':'Sort','f.clear':'Clear filters',
   'f.emptyT':'Haven\'t found your dream car yet?','f.emptyP':'Tell us what you are looking for and we will track it down at the best price: amazing new cars arrive every week.','f.emptyBtn':'Find me the best deal',
@@ -341,7 +341,8 @@ function renderStatic(){
   $('#heroTagMeta').textContent=t('heroMeta')(h.year,kmTxt(h));
   $('#heroTagPrice').textContent=priceTxt(h);
   $$('[data-wa]').forEach(a=>{const w=t('wa'),k=a.dataset.wa.split('.')[1];a.href=waLink(w[k]||w.hello,a.dataset.waTo?intl(CFG[a.dataset.waTo]):undefined)});
-  $('#badrTel').textContent=CFG.badr;$('#badrTel').href=tel(CFG.badr);
+  [['#badrTel',CFG.badr],['#khalidTel',CFG.phones[0]]].forEach(([id,p])=>{$(id).textContent=p;$(id).href=tel(p)});
+  $('#waMainNo').textContent=CFG.phones[0];$('#waBadrNo').textContent=CFG.badr;
   const igUrl=`https://www.instagram.com/${CFG.ig}/`;$('#igBtn').href=igUrl;$('#footIg').href=igUrl;
   const ph=CFG.phones.map(p=>`<a href="${tel(p)}">${p}</a>`).join('');
   $('#phones').innerHTML=ph;$('#footPhones').innerHTML=ph;
@@ -446,10 +447,25 @@ addEventListener('hashchange',route);
 /* ---------- WhatsApp hand-off for forms ----------
    Some viewers block pages from opening tabs, so the form also shows a real link. */
 function waGo(url,box){
-  let w=null;try{w=window.open(url,'_blank')}catch(e){}
   box.innerHTML=`<a class="btn btn-ink wa-go" href="${url}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>${esc(t('openWa'))}</a>`;
-  if(!w)box.querySelector('a').focus();
+  pickWa(url);
 }
+
+/* ---------- WhatsApp: choose who to write to ----------
+   Every link to the main WhatsApp number opens this choice first, and the message is kept for whichever number is picked.
+   Links with data-wa-to (M. Badr's advice link) go straight to their own number. */
+const waDlg=$('#waDlg');
+function pickWa(url){
+  const msg=new URL(url).searchParams.get('text')||'';
+  $('#waMain').href=waLink(msg);$('#waBadr').href=waLink(msg,intl(CFG.badr));
+  if(!waDlg.open)waDlg.showModal();
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="https://wa.me/'+CFG.wa+'"]');
+  if(!a||a.dataset.waTo||waDlg.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();pickWa(a.href);
+});
+waDlg.addEventListener('click',e=>{if(e.target===waDlg||e.target.closest('[data-wa-close],.wa-opt'))waDlg.close()});
 
 /* ---------- offer form ---------- */
 [['#reprise','#oGo','#oErr'],['#visitForm','#vGo','#vErr']].forEach(([f,g,er])=>{

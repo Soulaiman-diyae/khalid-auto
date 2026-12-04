@@ -389,6 +389,19 @@ html[lang=ar] .foot-col h2{letter-spacing:0;font-size:14px}
 .wa-float .ic{width:28px;height:28px}
 .wa-float:hover{transform:scale(1.06)}
 
+/* WhatsApp: choose a number */
+#waDlg{padding:0;border:0;margin:auto;width:min(420px,calc(100% - 32px));background:var(--card);color:var(--ink);border-radius:var(--r3)}
+#waDlg::backdrop{background:rgba(20,20,20,.72)}
+.wa-pick{display:flex;flex-direction:column;gap:12px;padding:20px}
+.wa-pick-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:4px}
+.wa-pick-top .icon-btn{flex:none;background:var(--paper);box-shadow:none}
+.wa-opt{display:flex;align-items:center;gap:14px;padding:16px;border:1.5px solid var(--line-2);border-radius:var(--r2);transition:border-color var(--fast) var(--ease),background-color var(--fast) var(--ease)}
+.wa-opt:hover{border-color:var(--or);background:var(--or-soft)}
+.wa-opt .ic{width:26px;height:26px;color:var(--or-ink)}
+.wa-opt span{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.wa-opt b{font-size:17px;line-height:1.25}
+.wa-opt small{direction:ltr;unicode-bidi:isolate;font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
+
 /* car dialog */
 #carDlg{padding:0;border:0;background:transparent;max-width:none;max-height:none;width:min(1200px,94vw);height:min(820px,92vh);overflow:visible;color:var(--ink)}
 #carDlg::backdrop{background:rgba(20,20,20,.72);backdrop-filter:blur(4px)}
