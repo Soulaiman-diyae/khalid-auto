@@ -370,7 +370,7 @@ html[lang=ar] .facts dt{letter-spacing:0}
 .scard .btn-line:hover{border-color:var(--tx)}
 
 /* footer */
-.foot{background:var(--ink);color:var(--on-dark);padding:clamp(48px,6vw,80px) 0 28px;overflow:hidden}
+.foot{background:var(--ink);color:var(--on-dark);padding:clamp(48px,6vw,80px) 0 0;overflow:hidden}
 .foot-mark{margin:0 0 clamp(32px,4vw,56px);font-stretch:125%;font-weight:900;font-size:clamp(36px,8.6vw,164px);line-height:.8;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px rgba(216,138,27,.55);white-space:nowrap;direction:ltr}
 .foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
 .foot-brand{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
@@ -380,12 +380,39 @@ html[lang=ar] .facts dt{letter-spacing:0}
 html[lang=ar] .foot-col h2{letter-spacing:0;font-size:14px}
 .foot-col a{color:var(--on-dark-mut);transition:color var(--fast) var(--ease)}
 .foot-col a:hover{color:var(--on-dark)}
+html[dir=rtl] #footPhones a{text-align:right}
 #footPhones{display:flex;flex-direction:column;gap:10px}
 #footHours{margin:0;color:var(--on-dark-mut)}
 #footHours:empty{display:none}
 #footPhones a{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .foot-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line-dark);font-size:13px;color:var(--on-dark-mut)}
-.sig a{color:var(--or);font-weight:700}
+
+/* Signature, from British Flames: a light sweeps across the names and a WhatsApp badge pulses beside each one,
+   to show they can be tapped. Here the names go from gold to the site's orange. */
+@font-face{font-family:"Daniel Davis";src:url("assets/fonts/daniel-davis.otf") format("opentype");font-display:swap}
+.sig{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:32px;padding-bottom:calc(32px + 56px + env(safe-area-inset-bottom,0px))}
+.sig-line{font-family:"Daniel Davis","Brush Script MT","Segoe Script",cursive;font-size:34px;line-height:1.5;color:var(--on-dark);letter-spacing:0;white-space:nowrap}
+.sig-name{position:relative;display:inline-flex;align-items:center;gap:6px;padding:0 2px;text-decoration:none;
+  background:linear-gradient(100deg,#f3bd62 0,var(--or-hi) 22%,var(--or) 38%,#fff4d6 50%,var(--or) 62%,var(--or-hi) 78%,#f3bd62 100%);background-size:260% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sigShine 5s ease-in-out infinite;transition:transform 250ms cubic-bezier(.22,1,.36,1)}
+.sig-line .sig-name:last-child{animation-delay:.5s}
+@keyframes sigShine{0%,60%{background-position:100% 0}100%{background-position:0 0}}
+.sig-name::after{content:"";position:absolute;left:2px;right:26px;bottom:6px;height:1px;background:var(--or);opacity:.45;transform-origin:left;transition:transform 300ms cubic-bezier(.22,1,.36,1),opacity 300ms}
+.sig-name:hover,.sig-name:focus-visible{transform:translateY(-2px)}
+.sig-name:hover::after,.sig-name:focus-visible::after{opacity:1}
+.sig-badge{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--or);color:var(--ink);font-size:12px;font-family:system-ui,sans-serif;line-height:1;vertical-align:middle}
+.sig-badge .ic{width:12px;height:12px}
+.sig-badge::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(216,138,27,.6);animation:sigPulse 2.4s ease-out infinite}
+.sig-name:last-child .sig-badge::before{animation-delay:1.2s}
+@keyframes sigPulse{0%{box-shadow:0 0 0 0 rgba(216,138,27,.6)}70%,100%{box-shadow:0 0 0 9px rgba(216,138,27,0)}}
+.sig-name:hover .sig-badge{background:var(--on-dark);color:var(--ink)}
+.sig-hint{font-size:12px;font-weight:500;line-height:1.4;color:var(--on-dark-mut);letter-spacing:.02em}
+html[lang=ar] .sig-hint{letter-spacing:0;font-size:13px}
+@media(max-width:720px){
+  .sig-line{font-size:30px;white-space:normal;line-height:1.35}
+  .sig-names{display:block;white-space:nowrap}
+}
 
 /* floating whatsapp */
 .wa-float{position:fixed;z-index:40;inset-inline-end:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:var(--ink);box-shadow:0 10px 30px rgba(39,39,39,.35);transition:transform var(--fast) var(--ease)}
@@ -481,7 +508,6 @@ html[lang=ar] .spec dt{letter-spacing:0}
   .scard-visual{min-height:300px}
   .foot-cols{grid-template-columns:1fr 1fr}
   .foot-brand{grid-column:1/-1}
-  .foot{padding-bottom:96px}
   #carDlg{inset:0;margin:0;width:100%;height:100%;max-width:100%;max-height:100%}
   .dlg{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;overflow-y:auto;overflow-x:hidden;border-radius:0}
   .gal{height:min(60svh,560px);min-width:0}
@@ -507,7 +533,6 @@ html[lang=ar] .spec dt{letter-spacing:0}
   .scard-num{font-size:120px}
   .float.f1{display:none}
   .gal-prev,.gal-next{display:none}
-  .foot{padding-bottom:96px}
   .tag{position:relative;inset:auto;margin:-56px 14px 0;min-width:0}
   .car-media{aspect-ratio:1/1}
   .chips{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent);padding-inline-end:24px}
