@@ -31,11 +31,9 @@ const CARS=[
  {id:'volkswagen-golf-6-2012',make:'Volkswagen',model:'Golf 6',type:'city',year:2012,km:180000,fuel:'petrol',gear:'manual',cv:8,tax:650,price:93000,tradeIn:true,origin:'ww',color:'grey',photos:[1,0,2,3]},
  {id:'range-rover-sport-2014',make:'Land Rover',model:'Range Rover Sport',type:'suv',year:2014,km:null,fuel:'diesel',gear:'auto',cv:12,price:243000,origin:'ww',color:'white',notes:['alloy','gps','sunroof','leather','parkSensors','rearCam'],photos:[0,3,5,1,4,2]},
  {id:'hyundai-i10-2024',make:'Hyundai',model:'i10',type:'city',year:2024,km:60000,fuel:'petrol',gear:'auto',cv:6,price:null,origin:'ww',color:'grey',photos:[0,1,2,4,3]},
- {id:'range-rover-sport-2015',make:'Land Rover',model:'Range Rover Sport',type:'suv',year:2015,km:180000,fuel:'diesel',gear:'auto',cv:12,price:null,origin:'ww',color:'black',photos:[2,4,0,1,3]},
  {id:'land-rover-freelander-2013',make:'Land Rover',model:'Freelander',type:'suv',year:2013,km:190000,fuel:'diesel',gear:'auto',cv:8,price:null,origin:'ww',color:'black',photos:[0,2,1]},
  {id:'renault-clio-2018',make:'Renault',model:'Clio',type:'city',year:2018,km:160000,fuel:'diesel',gear:'manual',cv:6,price:107000,origin:'ww',color:'white',photos:[0,1,3,2]},
  {id:'peugeot-208-2018',make:'Peugeot',model:'208',type:'city',year:2018,km:170000,fuel:'diesel',gear:'manual',cv:6,price:113000,origin:'ww',notes:['fullOptions'],photos:[]},
- {id:'hyundai-santa-fe-2016',make:'Hyundai',model:'Santa Fe',type:'suv',year:2016,km:180000,fuel:'diesel',gear:'auto',cv:8,price:169000,origin:'ww',color:'black',notes:['leather','ac','gps'],photos:[0,1,2,3,4,5]},
  {id:'audi-sq5-2015',make:'Audi',model:'SQ5',trim:'Plus',type:'suv',year:2015,km:185000,fuel:'diesel',gear:'auto',cv:12,price:null,firstHand:true,origin:'importedNew',color:'black',notes:['alloy','sunroof','leather','gps','parkSensors','rearCam','cruise'],photos:[0,1,2,3,4,5]},
  {id:'peugeot-3008-2019',make:'Peugeot',model:'3008',type:'suv',year:2019,km:null,fuel:'diesel',gear:'auto',cv:8,price:199000,tradeIn:true,origin:'ww',photos:[0]}
 ];
@@ -356,7 +354,7 @@ function renderStatic(){
   $('#addr').innerHTML=CFG.address?esc(CFG.address):`<a href="${waLink(t('wa').hello)}" target="_blank" rel="noopener" style="direction:inherit">${esc(t('addrAsk'))}</a>`;
   const hrs=CFG.hours[lang]||CFG.hours.fr;$('#hoursRow').hidden=!hrs;$('#hours').textContent=hrs||'';$('#footHours').textContent=hrs||'';
   $('#mapsBtn').hidden=!CFG.mapsUrl;if(CFG.mapsUrl)$('#mapsBtn').href=CFG.mapsUrl;
-  $('#igGrid').innerHTML=['range-rover-sport-2019','audi-sq5-2015','volkswagen-golf-8-2022','range-rover-sport-2014','hyundai-santa-fe-2016','range-rover-sport-2015']
+  $('#igGrid').innerHTML=['range-rover-sport-2019','audi-sq5-2015','volkswagen-golf-8-2022','range-rover-sport-2014','audi-a3-sportback-2020','peugeot-208-2023']
     .map(id=>{const c=byId[id];return `<img src="${img(c,c.photos[0],1)}" alt="" loading="lazy">`}).join('');
   $('#year').textContent=new Date().getFullYear();
   const vc=$('#vCar'),cur=vc.value;
