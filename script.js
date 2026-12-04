@@ -6,6 +6,7 @@
 const CFG={
   wa:'212684590108',                                   /* main WhatsApp, international format, no + */
   phones:['06 84 59 01 08','07 00 37 25 64','06 61 60 97 77'],
+  badr:'06 61 60 97 77',                                /* M. Badr: shown under his name, and his advice link opens WhatsApp on it */
   ig:'khalid_auto_kl1',
   address:'',                                           /* e.g. 'Av. Hassan II, Tanger'  (empty = hidden, "ask on WhatsApp" shown) */
   mapsUrl:'',                                           /* Google Maps link to the showroom (empty = button hidden) */
@@ -214,8 +215,9 @@ const FR={};
 const t=k=>{const d=T[lang],f=T.fr;return d[k]!==undefined?d[k]:f[k]!==undefined?f[k]:FR[k]!==undefined?FR[k]:k};
 const num=n=>new Intl.NumberFormat('fr-FR').format(n).replace(/ | /g,' ');
 const priceTxt=c=>c.price?`${num(c.price)} ${t('dh')}`:t('ask');
-const waLink=msg=>`https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}`;
-const tel=p=>'tel:+212'+p.replace(/\D/g,'').replace(/^0/,'');
+const waLink=(msg,to=CFG.wa)=>`https://wa.me/${to}?text=${encodeURIComponent(msg)}`;
+const intl=p=>'212'+p.replace(/\D/g,'').replace(/^0/,'');
+const tel=p=>'tel:+'+intl(p);
 const kmTxt=c=>c.km!=null?`${num(c.km)} ${t('km')}`:c.hours!=null?`${c.hours} ${t('h')}`:'';
 const BUDGETS={b1:[0,119999],b2:[120000,180000],b3:[180001,300000],b4:[300001,Infinity]};
 const inBudget=(c,b)=>!b||(c.price!=null&&c.price>=BUDGETS[b][0]&&c.price<=BUDGETS[b][1]);
@@ -338,7 +340,8 @@ function renderStatic(){
   $('#heroTagName').textContent=h.model;
   $('#heroTagMeta').textContent=t('heroMeta')(h.year,kmTxt(h));
   $('#heroTagPrice').textContent=priceTxt(h);
-  $$('[data-wa]').forEach(a=>{const w=t('wa'),k=a.dataset.wa.split('.')[1];a.href=waLink(w[k]||w.hello)});
+  $$('[data-wa]').forEach(a=>{const w=t('wa'),k=a.dataset.wa.split('.')[1];a.href=waLink(w[k]||w.hello,a.dataset.waTo?intl(CFG[a.dataset.waTo]):undefined)});
+  $('#badrTel').textContent=CFG.badr;$('#badrTel').href=tel(CFG.badr);
   const igUrl=`https://www.instagram.com/${CFG.ig}/`;$('#igBtn').href=igUrl;$('#footIg').href=igUrl;
   const ph=CFG.phones.map(p=>`<a href="${tel(p)}">${p}</a>`).join('');
   $('#phones').innerHTML=ph;$('#footPhones').innerHTML=ph;
