@@ -5,7 +5,7 @@
 /* ---------- business details: edit here ---------- */
 const CFG={
   wa:'212684590108',                                   /* main WhatsApp, international format, no + */
-  phones:['06 84 59 01 08','07 00 37 25 64','06 61 60 97 77'],
+  phones:['06 84 59 01 08','06 61 60 97 77'],
   khalid:'06 84 59 01 08',                              /* M. Khalid: shown under his name, and his link opens WhatsApp on it */
   badr:'06 61 60 97 77',                                /* M. Badr: shown under his name, and his advice link opens WhatsApp on it */
   ig:'khalid_auto_kl1',
