@@ -9,7 +9,7 @@ const CFG={
   ig:'khalid_auto_kl1',
   address:'',                                           /* e.g. 'Av. Hassan II, Tanger'  (empty = hidden, "ask on WhatsApp" shown) */
   mapsUrl:'',                                           /* Google Maps link to the showroom (empty = button hidden) */
-  hours:{fr:'',ar:'',en:''}                             /* e.g. {fr:'Tous les jours, 9h – 20h', ar:'كل يوم، 9 – 20', en:'Every day, 9am – 8pm'} */
+  hours:{fr:'Du lundi au samedi, de 10h à 22h',ar:'من الاثنين إلى السبت، من 10 صباحاً إلى 10 ليلاً',en:'Monday to Saturday, 10am to 10pm'}   /* shown in the contact card and the footer (empty = hidden) */
 };
 
 /* ---------- stock ----------
@@ -61,7 +61,8 @@ fr:{
   note:{excellent:'Excellent état',fullOptions:'Full options',ww:'Immatriculée WW au Maroc',startBtn:'Démarrage par bouton Start',digitalAc:'Climatisation digitale',epb:'Frein à main électrique',likeNew:'Comme neuve',engine:'Moteur en excellent état',importedNew:'Importée neuve',firstHand:'Première main',tradeIn:'Reprise de votre voiture acceptée',alloy:'Jantes aluminium',gps:'GPS',rearCam:'Caméra de recul',sunroof:'Toit ouvrant',leather:'Sièges cuir',parkSensors:'Radar de recul',cruise:'Régulateur de vitesse',ac:'Climatisation'},
   hlTitle:'Points forts',
   d:{wa:'Demander sur WhatsApp',call:'Appeler',share:'Partager',copied:'Lien copié',note:'WhatsApp s\'ouvre avec le nom de cette voiture. Nous répondons le jour même, avec notre meilleur prix.'},
-  wa:{hello:'Bonjour Khalid Auto, j\'ai une question.',search:'Bonjour Khalid Auto, je cherche une voiture : ',
+  wa:{bulk:'Bonjour Khalid Auto, je souhaite acheter plusieurs voitures en gros.',care:'Bonjour Khalid Auto, je souhaite un entretien pour ma voiture.',
+      hello:'Bonjour Khalid Auto, j\'ai une question.',search:'Bonjour Khalid Auto, je cherche une voiture : ',
       car:(n,y,p)=>`Bonjour Khalid Auto, je suis intéressé(e) par : ${n} ${y}${p?' ('+p+')':''}. Est-elle toujours disponible ?`,
       offer:(s,m,y,k)=>`Bonjour Khalid Auto, je souhaite ${s} : ${m}, ${y}, ${k} km. Je vous envoie les photos.`,
       offerSvc:{reprise:'faire reprendre ma voiture',achat:'vendre ma voiture',depot:'mettre ma voiture en dépôt-vente'},
@@ -77,9 +78,9 @@ ar:{
   'skip':'انتقل إلى المخزون',
   'nav.stock':'المخزون','nav.services':'خدماتنا','nav.faq':'أسئلة','nav.contact':'اتصل بنا','nav.wa':'واتساب','nav.menu':'القائمة','nav.reprise':'استبدال سيارتي بأفضل ثمن',
   'hero.title':'الأفضل.<br>الأرخص.<br><em>الأول.</em>',
-  'hero.lead':'مرحباً بك عند أفضل وكالة لبيع السيارات في المغرب. أثمنة لن تجد أرخص منها في أي مكان، وسيارات مختارة بعناية، واستبدال لسيارتك القديمة بأفضل ثمن. تواصل معنا الآن وستحصل على صفقة العمر.',
+  'hero.lead':'لسنا الوحيدين في المغرب، لكننا الأفضل. أثمنة لن تجد أرخص منها في أي مكان، وسيارات مختارة بعناية، واستبدال لسيارتك القديمة بأفضل ثمن. تواصل معنا الآن وستحصل على صفقة العمر.',
   'hero.budget':'ميزانيتك، وأفضل ثمن عندنا','hero.imgAlt':'رينج روفر سبورت بيضاء رائعة في معرض خالد أوطو','hero.pick':'جوهرتنا',
-  'band.stock':'سيارة رائعة في المخزون','band.from':'درهم، أرخص ثمن في المغرب','band.makes':'علامة، من السيارة الصغيرة إلى الدفع الرباعي، والاختيار لك','band.services':'خدمات: بيع، شراء، استبدال، إيداع، وكلها بأفضل ثمن',
+  'band.stock':'سيارة رائعة في المخزون','band.from':'درهم، أرخص ثمن في المغرب','band.makes':'علامة، من السيارة الصغيرة إلى الدفع الرباعي، والاختيار لك','band.services':'خدمات، من البيع إلى الصيانة، وكلها بأفضل ثمن','band.years':'سنوات من الخبرة',
   'stock.eyebrow':'في المعرض الآن: صفقات لا تفوّتها','stock.title':'أفضل مخزون في المغرب','stock.lead':'أفضل السيارات بأفضل الأثمنة، ولن تجد أرخص منها. اضغط على أي إعلان لرؤية كل الصور والمواصفات. أعجبتك سيارة؟ زر واتساب في كل إعلان يرسل اسم السيارة مع رسالتك، فتواصل معنا بسرعة لتظفر بالصفقة.',
   'f.search':'بحث','f.searchPh':'العلامة، الطراز، اللون…','f.type':'الفئة','f.budget':'الميزانية','f.gear':'ناقل الحركة','f.fuel':'الوقود','f.sort':'الترتيب','f.clear':'مسح الفلاتر',
   'f.emptyT':'لم تجد سيارة أحلامك بعد؟','f.emptyP':'أخبرنا بما تبحث عنه ونجده لك بأفضل ثمن، وتصلنا سيارات رائعة جديدة كل أسبوع.','f.emptyBtn':'ابحثوا لي عن أفضل صفقة',
@@ -88,6 +89,8 @@ ar:{
   'svc.2t':'الشراء','svc.2p':'تريد بيع سيارتك؟ أرسل العلامة والسنة وعدد الكيلومترات وبعض الصور، ونقدم لك أسخى عرض في السوق.','svc.2a':'احصل على أفضل عرض',
   'svc.3t':'الاستبدال','svc.3p':'نستبدل سيارتك القديمة بأفضل ثمن ونخصم قيمتها من ثمن السيارة الجديدة. زيارة واحدة وأوراق مرة واحدة، وصفقة لن يقدمها لك أحد غيرنا.','svc.3a':'قيّم سيارتي بأفضل ثمن',
   'svc.4t':'الإيداع للبيع','svc.4p':'اترك سيارتك عندنا: نعرضها في المعرض وعلى صفحاتنا بأجمل صورة، ونبيعها نيابة عنك بأفضل ثمن.','svc.4a':'سلّم سيارتي لأفضل فريق',
+  'svc.5t':'البيع بالجملة','svc.5p':'تاجر أو وكالة أو شركة؟ نبيع أيضاً بالجملة. أخبرنا بعدد السيارات التي تحتاجها ونجهز لك عرضك.','svc.5a':'اطلب عرضاً بالجملة',
+  'svc.6t':'صيانة ما بعد البيع مع الضمان','svc.6p':'نبقى معك بعد الشراء: نتكفل بصيانة سيارتك، وهذه الخدمة مشمولة بالضمان.','svc.6a':'اطلب الصيانة',
   'of.title':'حدثنا عن سيارتك ونقدم لك أفضل عرض','of.lead':'أربع معلومات تكفي لنقدم لك عرضنا الأسخى في السوق. الرسالة تُرسل عبر واتساب، أضف إليها الصور.','of.svc':'أريد','of.svcR':'استبدال سيارتي','of.svcA':'بيع سيارتي','of.svcD':'إيداعها للبيع','of.model':'العلامة والطراز','of.modelPh':'مثال: داسيا لوغان','of.year':'السنة','of.km':'الكيلومترات','of.send':'أرسل عبر واتساب',
   'faq.eyebrow':'معلومات مفيدة','faq.title':'أسئلة شائعة',
   'faq.1q':'هل الأثمنة قابلة للتفاوض؟','faq.1a':'الإعلانات التي تحمل عبارة «قابل للتفاوض» نعم. أما الباقي فالثمن المعروض هو أفضل ثمن في المغرب ولن تجد أرخص منه، ومع ذلك راسلنا فنحن نحب عقد الصفقات الجيدة مع زبنائنا.',
@@ -122,7 +125,8 @@ ar:{
   note:{excellent:'حالة ممتازة',fullOptions:'كاملة الكماليات',ww:'ترقيم WW في المغرب',startBtn:'تشغيل بزر Start',digitalAc:'مكيف رقمي',epb:'فرامل يد كهربائية',likeNew:'كأنها جديدة',engine:'المحرك في حالة ممتازة',importedNew:'مستوردة جديدة',firstHand:'اليد الأولى',tradeIn:'نقبل استبدال سيارتك',alloy:'جنوط ألمنيوم',gps:'نظام GPS',rearCam:'كاميرا خلفية',sunroof:'سقف بانورامي',leather:'مقاعد جلدية',parkSensors:'رادار خلفي',cruise:'مثبت السرعة',ac:'مكيف'},
   hlTitle:'المميزات',
   d:{wa:'اسأل عبر واتساب',call:'اتصل',share:'مشاركة',copied:'تم نسخ الرابط',note:'يفتح واتساب مع اسم هذه السيارة. نرد في نفس اليوم ونقدم لك أفضل ثمن.'},
-  wa:{hello:'السلام عليكم خالد أوطو، عندي سؤال.',search:'السلام عليكم خالد أوطو، أبحث عن سيارة: ',
+  wa:{bulk:'السلام عليكم خالد أوطو، أريد شراء عدة سيارات بالجملة.',care:'السلام عليكم خالد أوطو، أريد صيانة لسيارتي.',
+      hello:'السلام عليكم خالد أوطو، عندي سؤال.',search:'السلام عليكم خالد أوطو، أبحث عن سيارة: ',
       car:(n,y,p)=>`السلام عليكم خالد أوطو، أنا مهتم بـ: ${n} ${y}${p?' ('+p+')':''}. هل ما زالت متوفرة؟`,
       offer:(s,m,y,k)=>`السلام عليكم خالد أوطو، أريد ${s}: ${m}، ${y}، ${k} كلم. سأرسل لكم الصور.`,
       offerSvc:{reprise:'استبدال سيارتي',achat:'بيع سيارتي',depot:'إيداع سيارتي للبيع'},
@@ -138,9 +142,9 @@ en:{
   'skip':'Skip to stock',
   'nav.stock':'Stock','nav.services':'Services','nav.faq':'FAQ','nav.contact':'Contact','nav.wa':'WhatsApp','nav.menu':'Menu','nav.reprise':'Best trade-in price',
   'hero.title':'The best.<br>The cheapest.<br><em>Number one.</em>',
-  'hero.lead':'Welcome to the best car dealer in all of Morocco. Prices so low you will never find better anywhere else, hand-picked cars, and the best trade-in on your old one. Get in touch today and grab the deal of a lifetime.',
+  'hero.lead':'We are not the only ones in Morocco, but we are the best. Prices so low you will never find better anywhere else, hand-picked cars, and the best trade-in on your old one. Get in touch today and grab the deal of a lifetime.',
   'hero.budget':'Your budget, our best price','hero.imgAlt':'Stunning white Range Rover Sport in the Khalid Auto showroom','hero.pick':'Our crown jewel',
-  'band.stock':'dream cars in stock','band.from':'DH, the lowest price in Morocco','band.makes':'makes, from city cars to 4x4s, something for everyone','band.services':'services: sale, purchase, trade-in, consignment, all at the best price',
+  'band.stock':'dream cars in stock','band.from':'DH, the lowest price in Morocco','band.makes':'makes, from city cars to 4x4s, something for everyone','band.services':'services, from sale to maintenance, all at the best price','band.years':'years of experience',
   'stock.eyebrow':'In the showroom now: deals you can\'t miss','stock.title':'The best stock in Morocco','stock.lead':'The best cars at the best prices, and you will not find cheaper anywhere. Tap a listing to see every photo and the full spec. Fallen for one? The WhatsApp button on each listing sends the car\'s name with your message, so contact us fast and grab the deal.',
   'f.search':'Search','f.searchPh':'Make, model, colour…','f.type':'Type','f.budget':'Budget','f.gear':'Gearbox','f.fuel':'Fuel','f.sort':'Sort','f.clear':'Clear filters',
   'f.emptyT':'Haven\'t found your dream car yet?','f.emptyP':'Tell us what you are looking for and we will track it down at the best price: amazing new cars arrive every week.','f.emptyBtn':'Find me the best deal',
@@ -149,6 +153,8 @@ en:{
   'svc.2t':'Purchase','svc.2p':'Selling your car? Send the make, year, mileage and a few photos and we will make you the most generous offer on the market.','svc.2a':'Get my best offer',
   'svc.3t':'Trade-in','svc.3p':'Your old car is taken at the best price and comes off the price of the new one. One visit, one set of paperwork, and a deal nobody else will give you.','svc.3a':'Value my trade-in at the top',
   'svc.4t':'Consignment','svc.4p':'Leave your car with us: we show it off in the showroom and on our socials, and sell it for you at the best price.','svc.4a':'Hand my car to the best',
+  'svc.5t':'Bulk sales','svc.5p':'Reseller, agency or company? We also sell in bulk. Tell us how many cars you need and we will prepare your offer.','svc.5a':'Ask for a bulk offer',
+  'svc.6t':'After-sale maintenance, with warranty','svc.6p':'We are still here after you buy: we maintain your car, and this service is covered by a warranty.','svc.6a':'Ask for maintenance',
   'of.title':'Tell us about your car and get our best offer','of.lead':'Four details are enough for our most generous offer on the market. The message goes out on WhatsApp, add your photos there.','of.svc':'I want to','of.svcR':'Trade in my car','of.svcA':'Sell my car','of.svcD':'Consign it for sale','of.model':'Make and model','of.modelPh':'E.g. Dacia Logan','of.year':'Year','of.km':'Mileage','of.send':'Send on WhatsApp',
   'faq.eyebrow':'Good to know','faq.title':'Questions',
   'faq.1q':'Are prices negotiable?','faq.1a':'Listings marked \"Negotiable\" are. For the others, the price shown is already the best in Morocco, so you will not find it cheaper anywhere. Message us anyway: we love making great deals with our customers.',
@@ -183,7 +189,8 @@ en:{
   note:{excellent:'Excellent condition',fullOptions:'Full options',ww:'WW plates in Morocco',startBtn:'Push-button start',digitalAc:'Digital climate control',epb:'Electric parking brake',likeNew:'Like new',engine:'Engine in excellent condition',importedNew:'Imported new',firstHand:'First owner',tradeIn:'Trade-in of your car accepted',alloy:'Alloy wheels',gps:'GPS navigation',rearCam:'Rear camera',sunroof:'Sunroof',leather:'Leather seats',parkSensors:'Rear parking sensors',cruise:'Cruise control',ac:'Air conditioning'},
   hlTitle:'Highlights',
   d:{wa:'Ask on WhatsApp',call:'Call',share:'Share',copied:'Link copied',note:'WhatsApp opens with this car\'s name. We reply the same day, with our best price.'},
-  wa:{hello:'Hello Khalid Auto, I have a question.',search:'Hello Khalid Auto, I\'m looking for a car: ',
+  wa:{bulk:'Hello Khalid Auto, I would like to buy several cars in bulk.',care:'Hello Khalid Auto, I would like maintenance for my car.',
+      hello:'Hello Khalid Auto, I have a question.',search:'Hello Khalid Auto, I\'m looking for a car: ',
       car:(n,y,p)=>`Hello Khalid Auto, I'm interested in: ${n} ${y}${p?' ('+p+')':''}. Is it still available?`,
       offer:(s,m,y,k)=>`Hello Khalid Auto, I'd like to ${s}: ${m}, ${y}, ${k} km. I'll send you the photos.`,
       offerSvc:{reprise:'trade in my car',achat:'sell my car',depot:'consign my car for sale'},
@@ -335,7 +342,7 @@ function renderStatic(){
   $('#phones').innerHTML=ph;$('#footPhones').innerHTML=ph;
   $('#callBtn').href=tel(CFG.phones[0]);
   $('#addr').innerHTML=CFG.address?esc(CFG.address):`<a href="${waLink(t('wa').hello)}" target="_blank" rel="noopener" style="direction:inherit">${esc(t('addrAsk'))}</a>`;
-  const hrs=CFG.hours[lang]||CFG.hours.fr;$('#hoursRow').hidden=!hrs;$('#hours').textContent=hrs||'';
+  const hrs=CFG.hours[lang]||CFG.hours.fr;$('#hoursRow').hidden=!hrs;$('#hours').textContent=hrs||'';$('#footHours').textContent=hrs||'';
   $('#mapsBtn').hidden=!CFG.mapsUrl;if(CFG.mapsUrl)$('#mapsBtn').href=CFG.mapsUrl;
   $('#igGrid').innerHTML=['range-rover-sport-2019','audi-sq5-2015','volkswagen-golf-8-2022','range-rover-sport-2014','hyundai-santa-fe-2016','range-rover-sport-2015']
     .map(id=>{const c=byId[id];return `<img src="${img(c,c.photos[0],1)}" alt="" loading="lazy">`}).join('');

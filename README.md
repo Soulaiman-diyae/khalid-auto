@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript, no build step. Open `index.html` or serve the fo
 
 ## Edit the business details
 
-At the top of `script.js`, the `CFG` block holds the WhatsApp number, the phone numbers, the Instagram handle, and the address, Google Maps link and opening hours. The address, Maps link and hours are left empty for now; their rows stay hidden until filled.
+At the top of `script.js`, the `CFG` block holds the WhatsApp number, the phone numbers, the Instagram handle, and the address, Google Maps link and opening hours. The address and Maps link are left empty for now and stay hidden until filled.
 
 ## Edit the stock
 
