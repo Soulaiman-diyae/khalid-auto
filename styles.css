@@ -69,6 +69,9 @@ html[dir=rtl] .link-arrow:hover .ic{transform:scaleX(-1) translateX(4px)}
 .icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.12);transition:background-color var(--fast) var(--ease)}
 .icon-btn:hover{background:var(--or)}
 
+/* held back until the text is in the visitor's language (2 seconds at most) */
+.lang-wait body{visibility:hidden}
+
 /* nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(244,241,235,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color var(--fast) var(--ease)}
 .nav.scrolled{border-bottom-color:var(--line)}

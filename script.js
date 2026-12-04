@@ -42,6 +42,10 @@ const byId=Object.fromEntries(CARS.map(c=>[c.id,c]));
 const LOGO='assets/brand/khalid-auto-logo.webp';
 const img=(c,n,sm)=>n==null?LOGO:`assets/cars/${c.id}-${n}${sm?'-sm':''}.webp`;
 
+/* Arabic counts: one, two, 3 to 10 (plural), 11 and more (singular) */
+const nAr=(n,one,two,few,many)=>n===1?one:n===2?two:n>=3&&n<=10?`${n} ${few}`:`${n} ${many}`;
+const carsAr=n=>nAr(n,'سيارة واحدة','سيارتان','سيارات','سيارة');
+
 /* ---------- words (FR static text is read from the page itself) ---------- */
 const T={
 fr:{
@@ -85,7 +89,7 @@ ar:{
   'hero.title':'الأفضل.<br>الأرخص.<br><em>الأول.</em>',
   'hero.lead':'لسنا الوحيدين في المغرب، لكننا الأفضل. أثمنة لن تجد أرخص منها في أي مكان، وسيارات مختارة بعناية، واستبدال لسيارتك القديمة بأفضل ثمن. تواصل معنا الآن وستحصل على صفقة العمر.',
   'hero.budget':'ميزانيتك، وأفضل ثمن عندنا','hero.imgAlt':'رينج روفر سبورت بيضاء رائعة في معرض خالد أوطو','hero.pick':'جوهرتنا',
-  'band.stock':'سيارة رائعة في المخزون','band.from':'درهم، أرخص ثمن في المغرب','band.makes':'علامة، من السيارة الصغيرة إلى الدفع الرباعي، والاختيار لك','band.services':'خدمات، من البيع إلى الصيانة، وكلها بأفضل ثمن','band.years':'سنوات من الخبرة',
+  'band.stock':'سيارة رائعة في المخزون','band.from':'درهم، أرخص ثمن في المغرب','band.makes':'علامات، من السيارة الصغيرة إلى الدفع الرباعي، والاختيار لك','band.services':'خدمات، من البيع إلى الصيانة، وكلها بأفضل ثمن','band.years':'سنوات من الخبرة',
   'pick.title':'بمن تريد الاتصال؟','team.title':'الفريق الذي يستقبلك','team.1n':'السيد بدر','team.1r':'خبير ومستشار السيارات','team.1a':'اطلب استشارة','team.2n':'السيد خالد','team.2r':'المدير العام','team.2a':'راسل السيد خالد','team.3n':'إبراهيم','team.3r':'القسم التجاري','team.4n':'زكرياء','team.4r':'الميكانيك',
   'stock.eyebrow':'في المعرض الآن: صفقات لا تفوّتها','stock.title':'أفضل مخزون في المغرب','stock.lead':'أفضل السيارات بأفضل الأثمنة، ولن تجد أرخص منها. اضغط على أي إعلان لرؤية كل الصور والمواصفات. أعجبتك سيارة؟ زر واتساب في كل إعلان يرسل اسم السيارة مع رسالتك، فتواصل معنا بسرعة لتظفر بالصفقة.',
   'f.search':'بحث','f.searchPh':'العلامة، الطراز، اللون…','f.type':'الفئة','f.budget':'الميزانية','f.gear':'ناقل الحركة','f.fuel':'الوقود','f.sort':'الترتيب','f.clear':'مسح الفلاتر',
@@ -111,8 +115,8 @@ ar:{
   'st.yourVisit':'زيارتك','st.3t':'احجز زيارتك','st.3p':'أخبرنا بالسيارة التي تريد رؤيتها، ونؤكد لك الموعد عبر واتساب، مع استقبال يليق بأفضل وكالة في المغرب.','st.name':'الاسم الكامل','st.tel':'الهاتف','st.car':'السيارة التي تريد رؤيتها','st.send':'أرسل عبر واتساب',
   'foot.tag':'خالد أوطو، أفضل وكالة سيارات في المغرب: بيع، شراء، استبدال وإيداع السيارات المستعملة بأفضل الأثمنة.','foot.wa':'احصل على صفقتك','foot.links':'الموقع','foot.call':'اتصل بنا','foot.follow':'تابعنا',
   'd.close':'إغلاق','d.prev':'الصورة السابقة','d.next':'الصورة التالية',
-  count:n=>`${n} سيارة متوفرة`,
-  results:(n,t)=>n===t?`${t} سيارة`:`${n} من أصل ${t} سيارة`,
+  count:n=>`${carsAr(n)} متوفرة`,
+  results:(n,t)=>n===t?carsAr(t):`${n} من أصل ${carsAr(t)}`,
   dh:'درهم',ask:'الثمن عند الطلب',askSub:'راسلنا لتحصل على ثمن لا يُقاوم',nego:'قابل للتفاوض',fixed:'ثمن ثابت',
   all:'الكل',type:{city:'سيارة مدينة',sedan:'سيدان',suv:'دفع رباعي',van:'عائلية ونفعية',quad:'كواد'},
   fuel:{diesel:'ديزل',petrol:'بنزين',hybrid:'هجينة بنزين'},
@@ -120,10 +124,10 @@ ar:{
   color:{black:'أسود',white:'أبيض',grey:'رمادي',silver:'رمادي فضي',blue:'أزرق',beige:'بيج',brown:'بني'},
   anyBudget:'كل الميزانيات',anyGear:'الكل',anyFuel:'الكل',
   budget:{b1:'أقل من 120 000',b2:'120 – 180 000',b3:'180 – 300 000',b4:'300 000 فما فوق'},
-  budgetN:n=>n?`${n} سيارة`:'لا شيء حالياً',
+  budgetN:n=>n?carsAr(n):'لا شيء حالياً',
   sort:{featured:'اختيارنا',priceAsc:'الأرخص أولاً',priceDesc:'الأغلى أولاً',year:'الأحدث',km:'أقل كيلومترات'},
   b:{firstHand:'اليد الأولى',tradeIn:'نقبل الاستبدال',nego:'قابل للتفاوض',customs:y=>`مجمركة ${y}`},
-  photos:n=>`${n} صور`,
+  photos:n=>nAr(n,'صورة واحدة','صورتان','صور','صورة'),
   spec:{hp:'قوة المحرك',year:'السنة',km:'الكيلومترات',hours:'الاستعمال',fuel:'الوقود',gear:'ناقل الحركة',cv:'القوة الجبائية',tax:'الضريبة السنوية',customs:'تاريخ الجمركة',origin:'الأصل',color:'اللون',type:'الفئة'},
   origin:{customs:'مجمركة',ww:'WW في المغرب',importedNew:'مستوردة جديدة'},
   priceSub:'ثمن لا يُنافس',noPhoto:'الصور عند الطلب',
@@ -224,6 +228,7 @@ const intl=p=>'212'+p.replace(/\D/g,'').replace(/^0/,'');
 const tel=p=>'tel:+'+intl(p);
 const kmTxt=c=>c.km!=null?`${num(c.km)} ${t('km')}`:c.hours!=null?`${c.hours} ${t('h')}`:'';
 const BUDGETS={b1:[0,119999],b2:[120000,180000],b3:[180001,300000],b4:[300001,Infinity]};
+const budgetTxt=k=>t('budget')[k].replace(/(\d) (\d)/g,'$1\u00a0$2');
 const inBudget=(c,b)=>!b||(c.price!=null&&c.price>=BUDGETS[b][0]&&c.price<=BUDGETS[b][1]);
 
 /* ---------- language ---------- */
@@ -277,13 +282,13 @@ function renderControls(){
   const types=['city','sedan','suv','van','quad'].filter(k=>CARS.some(c=>c.type===k));
   $('#typeChips').innerHTML=[['',t('all'),CARS.length],...types.map(k=>[k,t('type')[k],CARS.filter(c=>c.type===k).length])]
     .map(([v,l,n])=>`<button type="button" class="chip" data-type="${v}" aria-pressed="${F.type===v}">${esc(l)}<small>${n}</small></button>`).join('');
-  fBudget.innerHTML=opts([['',t('anyBudget')],...Object.keys(BUDGETS).map(k=>[k,t('budget')[k]+' '+t('dh')])],F.budget);
+  fBudget.innerHTML=opts([['',t('anyBudget')],...Object.keys(BUDGETS).map(k=>[k,budgetTxt(k)+' '+t('dh')])],F.budget);
   fGear.innerHTML=opts([['',t('anyGear')],['manual',t('gear').manual],['auto',t('gear').auto]],F.gear);
   fFuel.innerHTML=opts([['',t('anyFuel')],...['diesel','petrol','hybrid'].map(k=>[k,t('fuel')[k]])],F.fuel);
   fSort.innerHTML=opts(Object.keys(SORTS).map(k=>[k,t('sort')[k]]),F.sort);
   fQ.value=F.q;
   $('#budgetRow').innerHTML=Object.keys(BUDGETS).map(k=>{const n=CARS.filter(c=>inBudget(c,k)).length;
-    return `<button type="button" class="bchip" data-budget="${k}"${n?'':' disabled'}><b>${esc(t('budget')[k]).replace(/(\d) (\d)/g,'$1\u00a0$2')}</b><span>${esc(t('budgetN')(n))}</span></button>`}).join('');
+    return `<button type="button" class="bchip" data-budget="${k}"${n?'':' disabled'}><b>${esc(budgetTxt(k))}</b><span>${esc(t('budgetN')(n))}</span></button>`}).join('');
 }
 function badges(c){
   const b=[];
@@ -570,7 +575,8 @@ const STEP=600;
 /* first paint */
 captureFR();
 const qs=new URLSearchParams(location.search).get('lang');
-setLang(qs||store.get('ka-lang')||'fr',false);
+setLang(qs||store.get('ka-lang')||'ar',false);   /* new visitors get Arabic; a choice made with the buttons is remembered */
+document.documentElement.classList.remove('lang-wait');
 route();
 setStep(0);
 
