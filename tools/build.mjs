@@ -112,6 +112,10 @@ function build({l, car}) {
   fill(/(<span id="year">)(<\/span>)/, String(new Date().getFullYear()));
   for (const [id, p] of [['badrTel', CFG.badr], ['khalidTel', CFG.khalid]])
     h = h.replace(`<a class="team-tel" id="${id}"></a>`, `<a class="team-tel" id="${id}" href="${k.tel(p)}">${p}</a>`);
+  const addr = CFG.address && typeof CFG.address === 'object' ? CFG.address[l] || CFG.address.fr : CFG.address;
+  if (addr) fill(/(<dd id="addr">)(<\/dd>)/, esc(addr));
+  if (CFG.mapsUrl) h = h.replace('<a class="btn btn-or" id="mapsBtn"', `<a class="btn btn-or" id="mapsBtn" href="${esc(CFG.mapsUrl)}"`).replace('<a id="footMaps"', `<a id="footMaps" href="${esc(CFG.mapsUrl)}"`);
+  else h = h.replace('<a id="footMaps"', '<a id="footMaps" hidden');
   const ig = `https://www.instagram.com/${CFG.ig}/`;
   h = h.replace('<a class="btn btn-or" id="igBtn"', `<a class="btn btn-or" id="igBtn" href="${ig}"`).replace('<a id="footIg"', `<a id="footIg" href="${ig}"`);
   if (car) {
@@ -158,7 +162,9 @@ function dealer(k) {
     logo: abs('assets/brand/khalid-auto-logo.webp'), image: [abs('assets/showroom-khalid-auto.webp'), abs('assets/brand/og-khalid-auto.jpg')],
     telephone: '+' + k.intl(CFG.phones[0]),
     contactPoint: CFG.phones.map(p => ({'@type': 'ContactPoint', telephone: '+' + k.intl(p), contactType: 'sales', availableLanguage: ['ar', 'fr', 'en']})),
-    address: {'@type': 'PostalAddress', ...(CFG.address ? {streetAddress: CFG.address} : {}), ...(CFG.city ? {addressLocality: CFG.city.fr} : {}), addressCountry: 'MA'},
+    address: {'@type': 'PostalAddress', ...(typeof CFG.address === 'string' && CFG.address ? {streetAddress: CFG.address} : {}),
+      ...(CFG.city ? {addressLocality: CFG.city.fr} : {}), ...(CFG.postalCode ? {postalCode: CFG.postalCode} : {}), addressCountry: 'MA'},
+    ...(CFG.geo ? {geo: {'@type': 'GeoCoordinates', latitude: CFG.geo.lat, longitude: CFG.geo.lng}} : {}),
     ...(CFG.mapsUrl ? {hasMap: CFG.mapsUrl} : {}),
     ...(CFG.openingHours ? {openingHoursSpecification: [{'@type': 'OpeningHoursSpecification', dayOfWeek: CFG.openingHours.days, opens: CFG.openingHours.opens, closes: CFG.openingHours.closes}]} : {}),
     priceRange: `${num(Math.min(...prices))} – ${num(Math.max(...prices))} MAD`,

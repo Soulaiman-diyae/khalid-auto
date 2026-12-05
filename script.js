@@ -10,8 +10,10 @@ const CFG={
   badr:'06 61 60 97 77',                                /* M. Badr: shown under his name, and his advice link opens WhatsApp on it */
   ig:'khalid_auto_kl1',
   city:{fr:'Tanger',ar:'طنجة',en:'Tangier'},           /* used in the pages' titles and descriptions and given to Google (tools/build.mjs) */
-  address:'',                                           /* e.g. 'Av. Hassan II, Tanger'  (empty = hidden, "ask on WhatsApp" shown) */
-  mapsUrl:'',                                           /* Google Maps link to the showroom (empty = button hidden) */
+  address:{fr:'Tanger 90060, Maroc',ar:'طنجة 90060، المغرب',en:'Tangier 90060, Morocco'},   /* as on the Google Maps listing (empty = "ask on WhatsApp" shown) */
+  postalCode:'90060',
+  geo:{lat:35.7632902,lng:-5.8498507},                  /* the showroom's pin on Google Maps, given to Google (tools/build.mjs) */
+  mapsUrl:'https://maps.app.goo.gl/QzBPmKwKG2D9BL3U7',  /* Google Maps link to the showroom: contact card button and footer link (empty = hidden) */
   hours:{fr:'Du lundi au samedi, de 10h à 22h',ar:'من الاثنين إلى السبت، من 10 صباحاً إلى 10 ليلاً',en:'Monday to Saturday, 10am to 10pm'},   /* shown in the contact card and the footer (empty = hidden) */
   openingHours:{days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'10:00',closes:'22:00'}   /* the same hours, for Google (written into the pages by tools/build.mjs): keep both in step */
 };
@@ -406,9 +408,10 @@ function renderStatic(){
   const ph=CFG.phones.map(p=>`<a href="${tel(p)}">${p}</a>`).join('');
   $('#phones').innerHTML=ph;$('#footPhones').innerHTML=ph;
   $('#callBtn').href=tel(CFG.phones[0]);
-  $('#addr').innerHTML=CFG.address?esc(CFG.address):`<a href="${waLink(t('wa').hello)}" target="_blank" rel="noopener" style="direction:inherit">${esc(t('addrAsk'))}</a>`;
+  const ad=CFG.address&&typeof CFG.address==='object'?CFG.address[lang]||CFG.address.fr:CFG.address;
+  $('#addr').innerHTML=ad?esc(ad):`<a href="${waLink(t('wa').hello)}" target="_blank" rel="noopener" style="direction:inherit">${esc(t('addrAsk'))}</a>`;
   const hrs=CFG.hours[lang]||CFG.hours.fr;$('#hoursRow').hidden=!hrs;$('#hours').textContent=hrs||'';$('#footHours').textContent=hrs||'';
-  $('#mapsBtn').hidden=!CFG.mapsUrl;if(CFG.mapsUrl)$('#mapsBtn').href=CFG.mapsUrl;
+  ['#mapsBtn','#footMaps'].forEach(id=>{$(id).hidden=!CFG.mapsUrl;if(CFG.mapsUrl)$(id).href=CFG.mapsUrl});
   $('#igGrid').innerHTML=['range-rover-sport-2019','audi-sq5-2015','volkswagen-golf-8-2022','range-rover-sport-2014','audi-a3-sportback-2020','peugeot-208-2023']
     .map(id=>{const c=byId[id];return `<img src="${img(c,c.photos[0],1)}" alt="" loading="lazy">`}).join('');
   $('#year').textContent=new Date().getFullYear();
