@@ -9,6 +9,7 @@ const CFG={
   khalid:'06 84 59 01 08',                              /* M. Khalid: shown under his name, and his link opens WhatsApp on it */
   badr:'06 61 60 97 77',                                /* M. Badr: shown under his name, and his advice link opens WhatsApp on it */
   ig:'khalid_auto_kl1',
+  city:{fr:'Tanger',ar:'طنجة',en:'Tangier'},           /* used in the pages' titles and descriptions and given to Google (tools/build.mjs) */
   address:'',                                           /* e.g. 'Av. Hassan II, Tanger'  (empty = hidden, "ask on WhatsApp" shown) */
   mapsUrl:'',                                           /* Google Maps link to the showroom (empty = button hidden) */
   hours:{fr:'Du lundi au samedi, de 10h à 22h',ar:'من الاثنين إلى السبت، من 10 صباحاً إلى 10 ليلاً',en:'Monday to Saturday, 10am to 10pm'},   /* shown in the contact card and the footer (empty = hidden) */

@@ -133,20 +133,20 @@ function build({l, car}) {
 
 /* ---------- the head: title, description, links, previews, structured data ---------- */
 const S = {
-  fr: {home: 'Khalid Auto · Voitures d\'occasion au Maroc : vente, achat, reprise',
-       desc: (n, min, makes, hrs, ph) => `${n} voitures d'occasion en stock à partir de ${min} DH : ${makes}. Prix affichés, reprise et dépôt-vente. Ouvert ${hrs.charAt(0).toLowerCase() + hrs.slice(1)}. WhatsApp ${ph}.`,
-       carT: (n, p) => `${n} d'occasion · ${p} | Khalid Auto`,
-       carD: (n, specs, p) => `${n} : ${specs}. ${p}. À voir au showroom Khalid Auto ; nous répondons sur WhatsApp le jour même.`,
+  fr: {home: c => `Khalid Auto · Voitures d'occasion à ${c} : vente, achat, reprise`,
+       desc: (n, min, makes, hrs, ph, k, c) => `${n} voitures d'occasion à ${c}, à partir de ${min} DH : ${makes}. Prix affichés, reprise et dépôt-vente. Ouvert ${hrs.charAt(0).toLowerCase() + hrs.slice(1)}. WhatsApp ${ph}.`,
+       carT: (n, p, c) => `${n} d'occasion à ${c} · ${p} | Khalid Auto`,
+       carD: (n, specs, p, c) => `${n} : ${specs}. ${p}. À voir au showroom Khalid Auto à ${c} ; nous répondons sur WhatsApp le jour même.`,
        price: p => p ? `Prix : ${p}` : 'Prix sur demande', home2: 'Accueil', stock: 'Stock'},
-  ar: {home: 'خالد أوطو · سيارات مستعملة في المغرب: بيع، شراء، استبدال',
-       desc: (n, min, makes, hrs, ph, k) => `${k.carsAr(n)} مستعملة في المخزون ابتداءً من ${min} درهم: ${makes}. أثمنة معروضة، استبدال وإيداع للبيع. مفتوح ${hrs}. واتساب ${ph}.`,
-       carT: (n, p) => `${n} مستعملة · ${p} | خالد أوطو`,
-       carD: (n, specs, p) => `${n}: ${specs}. ${p}. متوفرة في معرض خالد أوطو، ونرد عبر واتساب في نفس اليوم.`,
+  ar: {home: c => `خالد أوطو · سيارات مستعملة في ${c}: بيع، شراء، استبدال`,
+       desc: (n, min, makes, hrs, ph, k, c) => `${k.carsAr(n)} مستعملة في ${c} ابتداءً من ${min} درهم: ${makes}. أثمنة معروضة، استبدال وإيداع للبيع. مفتوح ${hrs}. واتساب ${ph}.`,
+       carT: (n, p, c) => `${n} مستعملة في ${c} · ${p} | خالد أوطو`,
+       carD: (n, specs, p, c) => `${n}: ${specs}. ${p}. متوفرة في معرض خالد أوطو في ${c}، ونرد عبر واتساب في نفس اليوم.`,
        price: p => p ? `الثمن: ${p}` : 'الثمن عند الطلب', home2: 'الرئيسية', stock: 'المخزون'},
-  en: {home: 'Khalid Auto · Used cars in Morocco: sale, purchase, trade-in',
-       desc: (n, min, makes, hrs, ph) => `${n} used cars in stock from ${min} DH: ${makes}. Prices shown, trade-ins and consignment. Open ${hrs}. WhatsApp ${ph}.`,
-       carT: (n, p) => `Used ${n} · ${p} | Khalid Auto`,
-       carD: (n, specs, p) => `${n}: ${specs}. ${p}. At the Khalid Auto showroom; we reply on WhatsApp the same day.`,
+  en: {home: c => `Khalid Auto · Used cars in ${c}: sale, purchase, trade-in`,
+       desc: (n, min, makes, hrs, ph, k, c) => `${n} used cars in ${c} from ${min} DH: ${makes}. Prices shown, trade-ins and consignment. Open ${hrs}. WhatsApp ${ph}.`,
+       carT: (n, p, c) => `Used ${n} in ${c} · ${p} | Khalid Auto`,
+       carD: (n, specs, p, c) => `${n}: ${specs}. ${p}. At the Khalid Auto showroom in ${c}; we reply on WhatsApp the same day.`,
        price: p => p ? `Price: ${p}` : 'Price on request', home2: 'Home', stock: 'Stock'}
 };
 const fullName = c => `${c.make} ${c.model}${c.trim ? ' ' + c.trim : ''} ${c.year}`;
@@ -158,11 +158,11 @@ function dealer(k) {
     logo: abs('assets/brand/khalid-auto-logo.webp'), image: [abs('assets/showroom-khalid-auto.webp'), abs('assets/brand/og-khalid-auto.jpg')],
     telephone: '+' + k.intl(CFG.phones[0]),
     contactPoint: CFG.phones.map(p => ({'@type': 'ContactPoint', telephone: '+' + k.intl(p), contactType: 'sales', availableLanguage: ['ar', 'fr', 'en']})),
-    address: {'@type': 'PostalAddress', ...(CFG.address ? {streetAddress: CFG.address} : {}), addressCountry: 'MA'},
+    address: {'@type': 'PostalAddress', ...(CFG.address ? {streetAddress: CFG.address} : {}), ...(CFG.city ? {addressLocality: CFG.city.fr} : {}), addressCountry: 'MA'},
     ...(CFG.mapsUrl ? {hasMap: CFG.mapsUrl} : {}),
     ...(CFG.openingHours ? {openingHoursSpecification: [{'@type': 'OpeningHoursSpecification', dayOfWeek: CFG.openingHours.days, opens: CFG.openingHours.opens, closes: CFG.openingHours.closes}]} : {}),
     priceRange: `${num(Math.min(...prices))} – ${num(Math.max(...prices))} MAD`,
-    areaServed: {'@type': 'Country', name: 'Morocco'},
+    areaServed: CFG.city ? [{'@type': 'City', name: CFG.city.fr}, {'@type': 'Country', name: 'Morocco'}] : {'@type': 'Country', name: 'Morocco'},
     sameAs: [`https://www.instagram.com/${CFG.ig}/`]
   };
 }
@@ -188,21 +188,21 @@ function head({l, car, k, pagePath}) {
   const {t, esc, num, CFG, CARS} = k, s = S[l];
   const priced = CARS.filter(c => c.price);
   const makes = Object.entries(CARS.reduce((a, c) => (a[c.make] = (a[c.make] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).map(x => x[0]);
-  const url = abs(pagePath);
+  const url = abs(pagePath), city = (CFG.city && (CFG.city[l] || CFG.city.fr)) || (l === 'ar' ? 'المغرب' : l === 'en' ? 'Morocco' : 'au Maroc');
   let title, desc, image, graph;
   if (car) {
     const specs = [k.kmTxt(car), car.fuel && t('fuel')[car.fuel], car.gear && t('gear')[car.gear], car.cv && `${car.cv} ${t('cvU')}`].filter(Boolean).join(', ');
     const p = car.price ? `${num(car.price)} ${t('dh')}` : '';
-    title = s.carT(fullName(car), p || t('ask'));
-    desc = s.carD(fullName(car), specs, s.price(p));
+    title = s.carT(fullName(car), p || t('ask'), city);
+    desc = s.carD(fullName(car), specs, s.price(p), city);
     image = car.photos.length ? abs(`assets/cars/${car.id}-${car.photos[0]}.webp`) : abs('assets/brand/og-khalid-auto.jpg');
     graph = [dealer(k), carLD(k, l, car), {'@type': 'BreadcrumbList', itemListElement: [
       {'@type': 'ListItem', position: 1, name: s.home2, item: abs(homePath(l))},
       {'@type': 'ListItem', position: 2, name: s.stock, item: abs(homePath(l)) + '#stock'},
       {'@type': 'ListItem', position: 3, name: fullName(car)}]}];
   } else {
-    title = s.home;
-    desc = s.desc(CARS.length, num(Math.min(...priced.map(c => c.price))), makes.slice(0, 5).join(', ') + (makes.length > 5 ? '…' : ''), CFG.hours[l] || CFG.hours.fr, CFG.phones[0], k);
+    title = s.home(city);
+    desc = s.desc(CARS.length, num(Math.min(...priced.map(c => c.price))), makes.slice(0, 5).join(', '), CFG.hours[l] || CFG.hours.fr, CFG.phones[0], k, city);
     image = abs('assets/brand/og-khalid-auto.jpg');
     const faq = [1, 2, 3, 4, 5, 6].map(i => ({'@type': 'Question', name: decode(t(`faq.${i}q`)), acceptedAnswer: {'@type': 'Answer', text: decode(t(`faq.${i}a`))}}));
     graph = [dealer(k),
