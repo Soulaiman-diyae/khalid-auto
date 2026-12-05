@@ -376,8 +376,8 @@ html[lang=ar] .facts dt{letter-spacing:0}
 .foot-brand{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .foot-brand p{margin:0;color:var(--on-dark-mut);max-width:320px}
 .foot-col{display:flex;flex-direction:column;gap:10px}
-.foot-col h2{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
-html[lang=ar] .foot-col h2{letter-spacing:0;font-size:14px}
+.foot-col .foot-h{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
+html[lang=ar] .foot-col .foot-h{letter-spacing:0;font-size:14px}
 .foot-col a{color:var(--on-dark-mut);transition:color var(--fast) var(--ease)}
 .foot-col a:hover{color:var(--on-dark)}
 html[dir=rtl] #footPhones a{text-align:right}

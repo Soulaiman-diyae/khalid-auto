@@ -11,7 +11,8 @@ const CFG={
   ig:'khalid_auto_kl1',
   address:'',                                           /* e.g. 'Av. Hassan II, Tanger'  (empty = hidden, "ask on WhatsApp" shown) */
   mapsUrl:'',                                           /* Google Maps link to the showroom (empty = button hidden) */
-  hours:{fr:'Du lundi au samedi, de 10h à 22h',ar:'من الاثنين إلى السبت، من 10 صباحاً إلى 10 ليلاً',en:'Monday to Saturday, 10am to 10pm'}   /* shown in the contact card and the footer (empty = hidden) */
+  hours:{fr:'Du lundi au samedi, de 10h à 22h',ar:'من الاثنين إلى السبت، من 10 صباحاً إلى 10 ليلاً',en:'Monday to Saturday, 10am to 10pm'},   /* shown in the contact card and the footer (empty = hidden) */
+  openingHours:{days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],opens:'10:00',closes:'22:00'}   /* the same hours, for Google (written into the pages by tools/build.mjs): keep both in step */
 };
 
 /* ---------- stock ----------
@@ -39,8 +40,18 @@ const CARS=[
 ];
 CARS.forEach((c,i)=>{c.order=i;c.name=[c.make==='Land Rover'?'':c.make,c.model,c.trim||''].join(' ').replace(/\s+/g,' ').trim()});
 const byId=Object.fromEntries(CARS.map(c=>[c.id,c]));
-const LOGO='assets/brand/khalid-auto-logo.webp';
-const img=(c,n,sm)=>n==null?LOGO:`assets/cars/${c.id}-${n}${sm?'-sm':''}.webp`;
+/* pages built by tools/build.mjs sit in sub-folders (/fr/, /en/, /voitures/<id>/): data-root leads back to the site root */
+const HTML=document.documentElement,ROOT=HTML.dataset.root||'';
+const BUILT=HTML.dataset.page!==undefined;             /* false when src/index.html is opened directly */
+const PAGE_LANG=HTML.lang||'fr';
+let PAGE_CAR=HTML.dataset.car||null;
+const LANG_DIR={ar:'',fr:'fr/',en:'en/'};               /* Arabic at the root, French and English in their own folders */
+/* the site root as a full address, fixed at load: a language switch changes the address bar, which must not move these */
+const BASE=(()=>{try{return new URL(ROOT||'./',location.href).href}catch(e){return ROOT}})();
+const homeUrl=(l=lang)=>BASE+LANG_DIR[l]||'./';
+const carUrl=(c,l=lang)=>`${BASE}${LANG_DIR[l]}voitures/${c.id}/`;
+const LOGO=BASE+'assets/brand/khalid-auto-logo.webp';
+const img=(c,n,sm)=>n==null?LOGO:`${BASE}assets/cars/${c.id}-${n}${sm?'-sm':''}.webp`;
 
 /* Arabic counts: one, two, 3 to 10 (plural), 11 and more (singular) */
 const nAr=(n,one,two,few,many)=>n===1?one:n===2?two:n>=3&&n<=10?`${n} ${few}`:`${n} ${many}`;
@@ -233,6 +244,8 @@ const inBudget=(c,b)=>!b||(c.price!=null&&c.price>=BUDGETS[b][0]&&c.price<=BUDGE
 
 /* ---------- language ---------- */
 function captureFR(){
+  const pre=document.getElementById('ka-fr');
+  if(pre){try{Object.assign(FR,JSON.parse(pre.textContent))}catch(e){}}
   $$('[data-i18n]').forEach(e=>{FR[e.dataset.i18n]??=e.textContent.trim()});
   $$('[data-i18n-html]').forEach(e=>{FR[e.dataset.i18nHtml]??=e.innerHTML.trim()});
   $$('[data-i18n-ph]').forEach(e=>{FR[e.dataset.i18nPh]??=e.placeholder});
@@ -251,8 +264,74 @@ function setLang(l,save){
   $$('[data-i18n-alt]').forEach(e=>{e.alt=t(e.dataset.i18nAlt)});
   $$('.lang [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   if(save)store.set('ka-lang',lang);
+  syncUrl();
   renderAll();
   if(window.ScrollTrigger)requestAnimationFrame(()=>ScrollTrigger.refresh());
+}
+
+function badges(c){
+  const b=[];
+  if(c.firstHand)b.push(`<span class="badge or">${esc(t('b').firstHand)}</span>`);
+  if(c.tradeIn)b.push(`<span class="badge dk">${esc(t('b').tradeIn)}</span>`);
+  if(c.customs&&c.year<c.customs)b.push(`<span class="badge">${esc(t('b').customs(c.customs))}</span>`);
+  return b.slice(0,2).join('');
+}
+function specList(c){
+  return [c.year,kmTxt(c),c.fuel&&t('fuel')[c.fuel],c.gear&&t('gearS')[c.gear]].filter(Boolean);
+}
+function card(c){
+  const alt=`${c.name} ${c.year}`;
+  return `<a class="car" href="${carUrl(c)}" data-id="${c.id}">
+    <div class="car-media">
+      <img src="${img(c,c.photos[0],1)}" alt="${esc(alt)}" loading="lazy" decoding="async"${c.photos.length?'':' class="nophoto"'}>
+      ${c.photos[1]!=null?`<img class="alt" src="${img(c,c.photos[1],1)}" alt="" loading="lazy" decoding="async">`:''}
+      <div class="badges">${badges(c)}</div>
+      <span class="photos-n">${esc(c.photos.length?t('photos')(c.photos.length):t('noPhoto'))}</span>
+    </div>
+    <div class="car-body">
+      <p class="car-make">${esc(c.make)} · ${esc(t('type')[c.type])}</p>
+      <h3 class="car-name">${esc(c.model)}${c.trim?' '+esc(c.trim):''}</h3>
+      <ul class="car-specs">${specList(c).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      <div class="car-foot">
+        <p class="price${c.price?'':' ask'}" style="margin:0"><b>${c.price?`${num(c.price)}<small>${esc(t('dh'))}</small>`:esc(t('ask'))}</b><span>${esc(c.price?(c.nego?t('nego'):t('priceSub')):t('askSub'))}</span></p>
+        <span class="car-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
+      </div>
+    </div>
+  </a>`;
+}
+/* the car viewer's photos and sheet, as HTML (also used by tools/build.mjs to write each car's page) */
+function galHTML(c){
+  const ph=c.photos.length?c.photos:[null];
+  return ph.map((n,i)=>`<figure${n==null?' class="nophoto"':''}><img src="${img(c,n)}" alt="${esc(c.name)} ${c.year}, photo ${i+1}" ${i>1?'loading="lazy"':''} decoding="async"></figure>`).join('');
+}
+function dInfoHTML(c,embed){
+  const s=t('spec'),rows=[
+    [s.year,c.year],[c.hours!=null?s.hours:s.km,kmTxt(c)],[s.fuel,c.fuel&&t('fuel')[c.fuel]],[s.gear,c.gear&&t('gear')[c.gear]],
+    [s.hp,c.hp&&`${c.hp} ${t('hpU')}`],[s.cv,c.cv&&`${c.cv} ${t('cvU')}`],[s.tax,c.tax&&`${num(c.tax)} ${t('perYear')}`],[s.customs,c.customs],[s.origin,c.origin&&t('origin')[c.origin]],[s.color,c.color&&t('color')[c.color]],[s.type,t('type')[c.type]]
+  ].filter(r=>r[1]);
+  const notes=[...(c.firstHand?['firstHand']:[]),...(c.notes||[]),...(c.tradeIn?['tradeIn']:[])];
+  return `
+    <p class="car-make">${esc(c.make)} · ${esc(t('type')[c.type])}</p>
+    <h2 class="d3" id="dTitle">${esc(c.model)}${c.trim?' '+esc(c.trim):''} <span style="color:var(--mut)">${c.year}</span></h2>
+    <div class="dprice"><b>${c.price?`${num(c.price)}<small>${esc(t('dh'))}</small>`:esc(t('ask'))}</b>${c.price&&c.nego?`<span class="badge">${esc(t('nego'))}</span>`:''}</div>
+    <dl class="spec">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}${rows.length%2?'<div aria-hidden="true"></div>':''}</dl>
+    ${notes.length?`<div><p class="car-make" style="margin-bottom:10px">${esc(t('hlTitle'))}</p><ul class="hl">${notes.map(n=>`<li><svg class="ic"><use href="#i-check"/></svg>${esc(t('note')[n])}</li>`).join('')}</ul></div>`:''}
+    <div class="dcta">
+      <a class="btn btn-or" href="${waLink(t('wa').car(c.name,c.year,c.price?priceTxt(c):''))}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>${esc(t('d').wa)}</a>
+      <a class="btn btn-line" href="${tel(CFG.phones[0])}"><svg class="ic"><use href="#i-phone"/></svg>${esc(t('d').call)}</a>
+      <button class="btn btn-line" type="button" id="dShare"${embed?' hidden':''}><svg class="ic"><use href="#i-share"/></svg><span>${esc(t('d').share)}</span></button>
+    </div>
+    <p class="dnote">${esc(t('d').note)}</p>`;
+}
+/* ---------- end of the part tools/build.mjs runs: nothing above this line touches the page ---------- */
+
+/* each language has its own address (/, /fr/, /en/, and the same under /voitures/<id>/): after a switch the address bar
+   follows, without reloading, so a copied or bookmarked link opens in the language that was on screen */
+function syncUrl(){
+  if(!BUILT||!/^https?:$/.test(location.protocol))return;
+  const car=PAGE_CAR&&byId[PAGE_CAR],path=car?carUrl(car):homeUrl();
+  const q=new URLSearchParams(location.search);q.delete('lang');const qs=q.toString();
+  try{history.replaceState(history.state,'',new URL(path,location.href).pathname+(qs?'?'+qs:'')+location.hash)}catch(e){}
 }
 
 /* ---------- filters ---------- */
@@ -289,36 +368,6 @@ function renderControls(){
   fQ.value=F.q;
   $('#budgetRow').innerHTML=Object.keys(BUDGETS).map(k=>{const n=CARS.filter(c=>inBudget(c,k)).length;
     return `<button type="button" class="bchip" data-budget="${k}"${n?'':' disabled'}><b>${esc(budgetTxt(k))}</b><span>${esc(t('budgetN')(n))}</span></button>`}).join('');
-}
-function badges(c){
-  const b=[];
-  if(c.firstHand)b.push(`<span class="badge or">${esc(t('b').firstHand)}</span>`);
-  if(c.tradeIn)b.push(`<span class="badge dk">${esc(t('b').tradeIn)}</span>`);
-  if(c.customs&&c.year<c.customs)b.push(`<span class="badge">${esc(t('b').customs(c.customs))}</span>`);
-  return b.slice(0,2).join('');
-}
-function specList(c){
-  return [c.year,kmTxt(c),c.fuel&&t('fuel')[c.fuel],c.gear&&t('gearS')[c.gear]].filter(Boolean);
-}
-function card(c){
-  const alt=`${c.name} ${c.year}`;
-  return `<a class="car" href="#voiture-${c.id}" data-id="${c.id}">
-    <div class="car-media">
-      <img src="${img(c,c.photos[0],1)}" alt="${esc(alt)}" loading="lazy" decoding="async"${c.photos.length?'':' class="nophoto"'}>
-      ${c.photos[1]!=null?`<img class="alt" src="${img(c,c.photos[1],1)}" alt="" loading="lazy" decoding="async">`:''}
-      <div class="badges">${badges(c)}</div>
-      <span class="photos-n">${esc(c.photos.length?t('photos')(c.photos.length):t('noPhoto'))}</span>
-    </div>
-    <div class="car-body">
-      <p class="car-make">${esc(c.make)} · ${esc(t('type')[c.type])}</p>
-      <h3 class="car-name">${esc(c.model)}${c.trim?' '+esc(c.trim):''}</h3>
-      <ul class="car-specs">${specList(c).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-      <div class="car-foot">
-        <p class="price${c.price?'':' ask'}" style="margin:0"><b>${c.price?`${num(c.price)}<small>${esc(t('dh'))}</small>`:esc(t('ask'))}</b><span>${esc(c.price?(c.nego?t('nego'):t('priceSub')):t('askSub'))}</span></p>
-        <span class="car-go" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
-      </div>
-    </div>
-  </a>`;
 }
 function renderGrid(){
   const list=CARS.filter(match).sort(SORTS[F.sort]);
@@ -377,25 +426,9 @@ const EMBED=(()=>{try{return window.top!==window}catch(e){return true}})();
 function fillDialog(c,start=0){
   const ph=c.photos.length?c.photos:[null];
   document.querySelector('.gal').classList.toggle('single',ph.length<2);
-  track.innerHTML=ph.map((n,i)=>`<figure${n==null?' class="nophoto"':''}><img src="${img(c,n)}" alt="${esc(c.name)} ${c.year}, photo ${i+1}" ${i>1?'loading="lazy"':''} decoding="async"></figure>`).join('');
+  track.innerHTML=galHTML(c);
   thumbs.innerHTML=(c.photos.length>1?c.photos:[]).map((n,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${img(c,n,1)}" alt="" loading="lazy"></button>`).join('');
-  const s=t('spec'),rows=[
-    [s.year,c.year],[c.hours!=null?s.hours:s.km,kmTxt(c)],[s.fuel,c.fuel&&t('fuel')[c.fuel]],[s.gear,c.gear&&t('gear')[c.gear]],
-    [s.hp,c.hp&&`${c.hp} ${t('hpU')}`],[s.cv,c.cv&&`${c.cv} ${t('cvU')}`],[s.tax,c.tax&&`${num(c.tax)} ${t('perYear')}`],[s.customs,c.customs],[s.origin,c.origin&&t('origin')[c.origin]],[s.color,c.color&&t('color')[c.color]],[s.type,t('type')[c.type]]
-  ].filter(r=>r[1]);
-  const notes=[...(c.firstHand?['firstHand']:[]),...(c.notes||[]),...(c.tradeIn?['tradeIn']:[])];
-  $('#dInfo').innerHTML=`
-    <p class="car-make">${esc(c.make)} · ${esc(t('type')[c.type])}</p>
-    <h2 class="d3" id="dTitle">${esc(c.model)}${c.trim?' '+esc(c.trim):''} <span style="color:var(--mut)">${c.year}</span></h2>
-    <div class="dprice"><b>${c.price?`${num(c.price)}<small>${esc(t('dh'))}</small>`:esc(t('ask'))}</b>${c.price&&c.nego?`<span class="badge">${esc(t('nego'))}</span>`:''}</div>
-    <dl class="spec">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}${rows.length%2?'<div aria-hidden="true"></div>':''}</dl>
-    ${notes.length?`<div><p class="car-make" style="margin-bottom:10px">${esc(t('hlTitle'))}</p><ul class="hl">${notes.map(n=>`<li><svg class="ic"><use href="#i-check"/></svg>${esc(t('note')[n])}</li>`).join('')}</ul></div>`:''}
-    <div class="dcta">
-      <a class="btn btn-or" href="${waLink(t('wa').car(c.name,c.year,c.price?priceTxt(c):''))}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>${esc(t('d').wa)}</a>
-      <a class="btn btn-line" href="${tel(CFG.phones[0])}"><svg class="ic"><use href="#i-phone"/></svg>${esc(t('d').call)}</a>
-      <button class="btn btn-line" type="button" id="dShare"${EMBED?' hidden':''}><svg class="ic"><use href="#i-share"/></svg><span>${esc(t('d').share)}</span></button>
-    </div>
-    <p class="dnote">${esc(t('d').note)}</p>`;
+  $('#dInfo').innerHTML=dInfoHTML(c,EMBED);
   requestAnimationFrame(()=>goTo(start,true));
 }
 function goTo(i,instant){
@@ -420,7 +453,7 @@ dlg.addEventListener('keydown',e=>{
 dlg.addEventListener('click',e=>{
   if(e.target===dlg||e.target.closest('[data-close]'))closeCar();
   const sh=e.target.closest('#dShare');
-  if(sh){const url=location.href;
+  if(sh){const url=new URL(carUrl(byId[openId]),location.href).href;
     if(navigator.share)navigator.share({title:byId[openId].name,url}).catch(()=>{});
     else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>{$('span',sh).textContent=t('d').copied}).catch(()=>{});
   }
@@ -440,9 +473,15 @@ function closeCar(){
     if(pushed){pushed=false;history.back()}
     else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   }
+  /* closing the car on its own page leaves the home page on screen, so the address becomes the home page's */
+  if(PAGE_CAR&&BUILT&&!location.hash.startsWith('#voiture-')){PAGE_CAR=null;syncUrl()}
 }
-/* car links are plain #voiture-<id> hashes: the browser records the step, hashchange opens the car */
+/* car links are #voiture-<id> hashes, or a card's link to the car's own page: either way the viewer opens here.
+   The browser records the step, hashchange opens the car. Ctrl/Cmd-click still opens the car's page in a new tab. */
 document.addEventListener('click',e=>{
+  const card=e.target.closest('a.car[data-id]');
+  if(card&&!(e.metaKey||e.ctrlKey||e.shiftKey||e.button)){e.preventDefault();
+    const h='#voiture-'+card.dataset.id;if(location.hash!==h){pushed=true;location.hash=h}else route();return}
   const a=e.target.closest('a[href^="#voiture-"]');if(!a||e.metaKey||e.ctrlKey)return;
   if(location.hash!==a.getAttribute('href'))pushed=true;
 });
@@ -501,7 +540,7 @@ const vForm=$('#visitForm'),vName=$('#vName'),vPhone=$('#vPhone'),vCar=$('#vCar'
 function renderVisit(){
   const c=byId[vCar.value],box=$('.visit-img'),im=$('#visitImg');
   box.classList.toggle('logo',!c);
-  im.src=c?img(c,c.photos[0],1):'assets/brand/khalid-auto-logo.webp';
+  im.src=c?img(c,c.photos[0],1):LOGO;
   im.alt=c?`${c.name} ${c.year}`:'';
   $('#visitCar').textContent=c?`${c.name} ${c.year}`:t('anyCar');
   $('#visitSub').textContent=c?[kmTxt(c),priceTxt(c)].filter(Boolean).join(' · '):t('visitDef');
@@ -575,9 +614,13 @@ const STEP=600;
 /* first paint */
 captureFR();
 const qs=new URLSearchParams(location.search).get('lang');
-setLang(qs||store.get('ka-lang')||'ar',false);   /* new visitors get Arabic; a choice made with the buttons is remembered */
+/* on the home page at the root, new visitors get Arabic and a choice made with the buttons is remembered;
+   the French and English addresses, and each car's page, open in their own language */
+const HOME_DEFAULT=!BUILT||HTML.hasAttribute('data-default');
+setLang(qs||(HOME_DEFAULT?store.get('ka-lang')||'ar':PAGE_LANG),false);
 document.documentElement.classList.remove('lang-wait');
-route();
+if(PAGE_CAR&&!location.hash.startsWith('#voiture-'))openCar(PAGE_CAR);
+else route();
 setStep(0);
 
 if(window.gsap&&window.ScrollTrigger){
