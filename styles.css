@@ -389,9 +389,9 @@ html[dir=rtl] #footPhones a{text-align:right}
 
 /* Signature, from British Flames: a light sweeps across the names and a WhatsApp badge pulses beside each one,
    to show they can be tapped. Here the names go from gold to the site's orange. */
-@font-face{font-family:"Daniel Davis";src:url("assets/fonts/daniel-davis.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Sacramento";src:url("assets/fonts/sacramento.woff2") format("woff2");font-display:swap} /* SIL Open Font License, see assets/fonts/sacramento-OFL.txt */
 .sig{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding-top:32px;padding-bottom:calc(32px + 56px + env(safe-area-inset-bottom,0px))}
-.sig-line{font-family:"Daniel Davis","Brush Script MT","Segoe Script",cursive;font-size:34px;line-height:1.5;color:var(--on-dark);letter-spacing:0;white-space:nowrap}
+.sig-line{font-family:"Sacramento","Brush Script MT","Segoe Script",cursive;font-size:34px;line-height:1.5;color:var(--on-dark);letter-spacing:0;white-space:nowrap}
 .sig-name{position:relative;display:inline-flex;align-items:center;gap:6px;padding:0 2px;text-decoration:none;
   background:linear-gradient(100deg,#f3bd62 0,var(--or-hi) 22%,var(--or) 38%,#fff4d6 50%,var(--or) 62%,var(--or-hi) 78%,#f3bd62 100%);background-size:260% 100%;background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;color:transparent;
