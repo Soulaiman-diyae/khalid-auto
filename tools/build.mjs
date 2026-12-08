@@ -10,6 +10,7 @@
      fr/index.html, en/index.html    home page in French and English
      voitures/<id>/index.html        one page per car in Arabic, and the same under fr/ and en/:
                                      the home page with that car's viewer open, its own title, description and photo
+     confidentialite/, conditions/   the privacy policy and the terms (words in src/legal.mjs), in Arabic, and under fr/ and en/
      sitemap.xml, robots.txt
    Each page gets its title and description, a canonical link, links to its other languages (hreflang), share previews
    (Open Graph), structured data for Google (the dealership, the FAQ, the cars), and its text, stock grid, numbers,
@@ -18,7 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const SITE = 'https://khalidauto.com';
 const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -26,6 +27,7 @@ const LANGS = ['ar', 'fr', 'en'];                  /* Arabic first: it is the ro
 const LANG_DIR = {ar: '', fr: 'fr/', en: 'en/'};
 const OG_LOCALE = {ar: 'ar_MA', fr: 'fr_MA', en: 'en_US'};
 
+const LEGAL_SRC = await import(pathToFileURL(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'src/legal.mjs')).href);
 const read = f => fs.readFileSync(path.join(DIR, f), 'utf8');
 const write = (f, s) => {const p = path.join(DIR, f); fs.mkdirSync(path.dirname(p), {recursive: true}); fs.writeFileSync(p, s)};
 
@@ -125,6 +127,7 @@ function build({l, car}) {
 
   /* paths back to the root, and the page's language */
   h = h.replace(/\s(src|href)="(assets\/|styles\.css|script\.js)/g, ` $1="${root}$2`);
+  h = h.replace(/\shref="(confidentialite|conditions)\/"/g, (m, p) => ` href="${root}${LANG_DIR[l]}${p}/"`);
   h = h.replace('<html lang="fr" dir="ltr">',
     `<html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}" data-page="${car ? 'car' : 'home'}" data-root="${root}"${car ? ` data-car="${car.id}"` : ''}${!car && l === 'ar' ? ' data-default' : ''}>`);
   h = h.replace(/<!-- Source page[^>]*-->/, '<!-- Built by tools/build.mjs from src/index.html and script.js: edit those, then run  node tools/build.mjs  (changes made here are lost) -->');
@@ -239,6 +242,72 @@ ${LANGS.filter(x => x !== l).map(x => `<meta property="og:locale:alternate" cont
 <script type="application/ld+json">${json({'@context': 'https://schema.org', '@graph': graph})}</script>`;
 }
 
+/* ---------- the privacy policy and the terms: one plain page each, per language ---------- */
+const legalPath = (l, doc) => `${LANG_DIR[l]}${LEGAL_SRC.SLUG[doc]}/`;
+function legalPage(l, doc) {
+  const {LEGAL, UI, UPDATED} = LEGAL_SRC, d = LEGAL[l][doc], other = doc === 'privacy' ? 'terms' : 'privacy', ui = UI[l];
+  const pagePath = legalPath(l, doc), root = '../'.repeat(pagePath.split('/').filter(Boolean).length);
+  const k = kit(root); k.setLang(l);
+  const {esc, CFG} = k;
+  const num = p => `<bdi dir="ltr">${esc(p)}</bdi>`;     /* phone numbers keep their order inside Arabic text */
+  const addr = (CFG.address && typeof CFG.address === 'object' ? CFG.address[l] || CFG.address.fr : CFG.address) || (CFG.city && CFG.city[l]) || '';
+  const hours = CFG.hours[l] || CFG.hours.fr || '';
+  const html = d.html({ph0: num(CFG.phones[0]), ph1: num(CFG.phones[1] || CFG.phones[0]), addr: esc(addr),
+    hoursLow: esc(l === 'fr' ? hours.charAt(0).toLowerCase() + hours.slice(1) : hours)});
+  const home = root + LANG_DIR[l];
+  const to = (x, dd) => root + legalPath(x, dd);
+  const names = {fr: 'FR', ar: 'عربي', en: 'EN'};
+  const langs = ['fr', 'ar', 'en'].map(x => `<a href="${to(x, doc)}" lang="${x}" hreflang="${x}"${x === l ? ' aria-current="page"' : ''}>${names[x]}</a>`).join('');
+  const links = ['privacy', 'terms'].map(x => `<a href="${to(l, x)}"${x === doc ? ' aria-current="page"' : ''}>${esc(LEGAL[l][x].title)}</a>`).join('');
+  const icon = SRC.match(/<link rel="icon"[^>]*>/)[0], fonts = SRC.match(/<link rel="preconnect"[\s\S]*?display=swap" rel="stylesheet" \/>/)[0];
+  const title = `${d.title} · ${l === 'ar' ? 'خالد أوطو' : 'Khalid Auto'}`;
+  const alt = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${abs(legalPath(x, doc))}" />`).join('\n')
+    + `\n<link rel="alternate" hreflang="x-default" href="${abs(legalPath('ar', doc))}" />`;
+  const page = `<!doctype html>
+<!-- Built by tools/build.mjs from src/legal.mjs and script.js (CFG): edit those, then run  node tools/build.mjs  (changes made here are lost) -->
+<html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}" data-page="legal">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(d.desc)}" />
+<link rel="canonical" href="${abs(pagePath)}" />
+${alt}
+<meta property="og:site_name" content="Khalid Auto" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="${OG_LOCALE[l]}" />
+<meta property="og:url" content="${abs(pagePath)}" />
+<meta property="og:title" content="${esc(title)}" />
+<meta property="og:description" content="${esc(d.desc)}" />
+<meta property="og:image" content="${abs('assets/brand/og-khalid-auto.jpg')}" />
+<meta name="theme-color" content="#272727" />
+${icon}
+${fonts}
+<link rel="stylesheet" href="${root}styles.css" />
+</head>
+<body class="legal-body">
+<header class="nav legal-nav">
+  <div class="nav-in">
+    <a class="brand" href="${home}" aria-label="Khalid Auto"><img src="${root}assets/brand/khalid-auto-logo.webp" width="900" height="606" alt="Khalid Auto" /></a>
+    <div class="nav-end"><nav class="lang" aria-label="${esc(ui.lang)}">${langs}</nav></div>
+  </div>
+</header>
+<main class="wrap legal">
+  <a class="legal-back" href="${home}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>${esc(ui.back)}</a>
+  <h1 class="legal-title">${esc(d.title)}</h1>
+  <p class="legal-date">${esc(ui.updated)} ${esc(UPDATED[l])}</p>
+  <div class="legal-text">${k.typo(html.trim())}</div>
+  <p class="legal-also">${esc(ui.also)} <a href="${to(l, other)}">${esc(LEGAL[l][other].title)}</a></p>
+</main>
+<footer class="foot legal-foot">
+  <div class="wrap foot-bar"><span>© ${new Date().getFullYear()} Khalid Auto</span><span class="foot-legal">${links}</span></div>
+</footer>
+</body>
+</html>
+`;
+  return {pagePath, html: page};
+}
+
 /* ---------- write everything ---------- */
 const {CARS} = kit('');
 for (const l of LANGS) fs.rmSync(path.join(DIR, LANG_DIR[l], 'voitures'), {recursive: true, force: true});   /* cars sold since the last build */
@@ -247,6 +316,7 @@ for (const l of LANGS) {
   pages.push(build({l}));
   for (const c of CARS) pages.push(build({l, car: c}));
 }
+for (const l of LANGS) for (const doc of ['privacy', 'terms']) pages.push(legalPage(l, doc));
 for (const p of pages) write(p.pagePath + 'index.html', p.html);
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -259,8 +329,13 @@ ${LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${loc(x)
     <xhtml:link rel="alternate" hreflang="x-default" href="${loc('ar')}"/>
   </url>`;
 })).join('\n')}
+${LANGS.flatMap(l => ['privacy', 'terms'].map(doc => `  <url>
+    <loc>${abs(legalPath(l, doc))}</loc>
+${LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${abs(legalPath(x, doc))}"/>`).join('\n')}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(legalPath('ar', doc))}"/>
+  </url>`)).join('\n')}
 </urlset>
 `;
 write('sitemap.xml', sitemap);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`Built ${pages.length} pages (${LANGS.length} languages × ${CARS.length + 1}), sitemap.xml and robots.txt.`);
+console.log(`Built ${pages.length} pages (${LANGS.length} languages × ${CARS.length + 1}, and the privacy policy and terms in each language), sitemap.xml and robots.txt.`);

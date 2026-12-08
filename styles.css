@@ -559,3 +559,28 @@ html[lang=ar] .spec dt{letter-spacing:0}
 .gal.single .gal-prev,.gal.single .gal-next,.gal.single .gal-count,.gal.single .gal-thumbs{display:none}
 /* the search box keeps room for its placeholder when the filter row is short */
 .q{min-width:min(260px,100%)}
+
+/* ---------- footer links to the privacy policy and terms, and those pages (built from src/legal.mjs) ---------- */
+.foot-legal{display:flex;flex-wrap:wrap;gap:6px 20px}
+.foot-legal a{color:var(--on-dark-mut);transition:color var(--fast) var(--ease)}
+.foot-legal a:hover,.foot-legal a[aria-current=page]{color:var(--on-dark)}
+.lang a{display:grid;place-items:center;padding:0 10px;height:34px;font-size:13px;font-weight:700;color:var(--mut)}
+.lang a+a{border-inline-start:1px solid var(--line)}
+.lang a[aria-current=page]{background:var(--ink);color:var(--paper)}
+.legal{max-width:760px;padding-block:clamp(32px,5vw,64px) clamp(56px,8vw,96px)}
+.legal-back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+.legal-back:hover{color:var(--ink)}
+.legal-back .ic{width:18px;height:18px}
+html[dir=rtl] .legal-back .ic{transform:scaleX(-1)}
+.legal-title{margin:20px 0 8px;font-size:clamp(32px,4.4vw,52px);line-height:1.02;text-transform:uppercase}
+html[lang=ar] .legal-title{text-transform:none;line-height:1.3}
+.legal-date{margin:0 0 32px;color:var(--mut);font-size:14px}
+.legal-text h2{margin:36px 0 10px;font-size:20px;line-height:1.25}
+.legal-text p,.legal-text ul{margin:0 0 14px}
+.legal-text ul{padding-inline-start:22px}
+.legal-text li{margin-bottom:6px}
+.legal-text li::marker{color:var(--or)}
+.legal-text a,.legal-also a{color:var(--or-ink);text-decoration:underline;text-underline-offset:3px}
+.legal-also{margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--mut)}
+.legal-foot{padding:0}
+.legal-foot .foot-bar{margin-top:0;padding-block:24px;border-top:0}

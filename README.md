@@ -17,6 +17,7 @@ It writes, all with the same look:
 - `index.html`: the home page in Arabic, at the root (new visitors still land in Arabic; a language chosen with the buttons is remembered as before)
 - `fr/index.html`, `en/index.html`: the home page in French and English
 - `voitures/<id>/index.html`, and the same under `fr/` and `en/`: one page per car, which is the home page with that car's viewer open, under its own address, title, description and photo
+- `confidentialite/` and `conditions/`, and the same under `fr/` and `en/`: the privacy policy and the terms, linked from the footer. Their words are in `src/legal.mjs` (change `UPDATED` there when their meaning changes); phone numbers, address and hours come from `CFG`
 - `sitemap.xml` and `robots.txt`
 
 Each page gets, for search engines: its title and description, a canonical link, links to the same page in the other languages (hreflang), share previews (Open Graph), structured data (the dealership with its phones and hours, the FAQ, the stock, each car with its price), and its text, stock grid, phone numbers and hours already written into the HTML. A car sold and removed from `CARS` loses its pages at the next build.

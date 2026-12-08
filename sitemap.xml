@@ -336,4 +336,46 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://khalidauto.com/en/voitures/peugeot-3008-2019/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://khalidauto.com/voitures/peugeot-3008-2019/"/>
   </url>
+  <url>
+    <loc>https://khalidauto.com/confidentialite/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://khalidauto.com/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://khalidauto.com/fr/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khalidauto.com/en/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khalidauto.com/confidentialite/"/>
+  </url>
+  <url>
+    <loc>https://khalidauto.com/conditions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://khalidauto.com/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://khalidauto.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khalidauto.com/en/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khalidauto.com/conditions/"/>
+  </url>
+  <url>
+    <loc>https://khalidauto.com/fr/confidentialite/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://khalidauto.com/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://khalidauto.com/fr/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khalidauto.com/en/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khalidauto.com/confidentialite/"/>
+  </url>
+  <url>
+    <loc>https://khalidauto.com/fr/conditions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://khalidauto.com/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://khalidauto.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khalidauto.com/en/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khalidauto.com/conditions/"/>
+  </url>
+  <url>
+    <loc>https://khalidauto.com/en/confidentialite/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://khalidauto.com/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://khalidauto.com/fr/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khalidauto.com/en/confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khalidauto.com/confidentialite/"/>
+  </url>
+  <url>
+    <loc>https://khalidauto.com/en/conditions/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://khalidauto.com/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://khalidauto.com/fr/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://khalidauto.com/en/conditions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://khalidauto.com/conditions/"/>
+  </url>
 </urlset>
