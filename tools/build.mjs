@@ -259,7 +259,7 @@ function legalPage(l, doc) {
   const names = {fr: 'FR', ar: 'عربي', en: 'EN'};
   const langs = ['fr', 'ar', 'en'].map(x => `<a href="${to(x, doc)}" lang="${x}" hreflang="${x}"${x === l ? ' aria-current="page"' : ''}>${names[x]}</a>`).join('');
   const links = ['privacy', 'terms'].map(x => `<a href="${to(l, x)}"${x === doc ? ' aria-current="page"' : ''}>${esc(LEGAL[l][x].title)}</a>`).join('');
-  const icon = SRC.match(/<link rel="icon"[^>]*>/)[0], fonts = SRC.match(/<link rel="preconnect"[\s\S]*?display=swap" rel="stylesheet" \/>/)[0];
+  const icon = SRC.match(/<link rel="icon"[\s\S]*?<link rel="apple-touch-icon"[^>]*>/)[0].replace(/href="assets\//g, `href="${root}assets/`), fonts = SRC.match(/<link rel="preconnect"[\s\S]*?display=swap" rel="stylesheet" \/>/)[0];
   const title = `${d.title} · ${l === 'ar' ? 'خالد أوطو' : 'Khalid Auto'}`;
   const alt = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${abs(legalPath(x, doc))}" />`).join('\n')
     + `\n<link rel="alternate" hreflang="x-default" href="${abs(legalPath('ar', doc))}" />`;
