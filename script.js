@@ -273,6 +273,20 @@ function setLang(l,save){
   if(window.ScrollTrigger)requestAnimationFrame(()=>ScrollTrigger.refresh());
 }
 
+/* each car photo's description for Google Images and screen readers: the car, its colour, used and for sale in the city,
+   the dealer, and which photo it is, in the page's language */
+const ALT={
+  fr:{col:{black:'noire',white:'blanche',grey:'grise',silver:'gris argent',blue:'bleu nuit',beige:'beige',brown:'marron'},
+      txt:(n,col,city)=>`${n}${col?' '+col:''} d'occasion à vendre${city?' à '+city:''}, Khalid Auto`,ph:(i,k)=>` (photo ${i} sur ${k})`},
+  ar:{col:{black:'سوداء',white:'بيضاء',grey:'رمادية',silver:'رمادية فضية',blue:'زرقاء',beige:'بيج',brown:'بنية'},
+      txt:(n,col,city)=>`${n}${col?' '+col:''} مستعملة للبيع${city?' في '+city:''}، خالد أوطو`,ph:(i,k)=>` (الصورة ${i} من ${k})`},
+  en:{col:{black:'black',white:'white',grey:'grey',silver:'silver grey',blue:'blue',beige:'beige',brown:'brown'},
+      txt:(n,col,city)=>`Used ${col?col+' ':''}${n} for sale${city?' in '+city:''}, Khalid Auto`,ph:(i,k)=>` (photo ${i} of ${k})`}
+};
+function carAlt(c,i,k){
+  const a=ALT[lang]||ALT.fr,city=CFG.city?CFG.city[lang]||CFG.city.fr:'';
+  return a.txt(`${c.name} ${c.year}`,c.color&&a.col[c.color],city)+(i&&k>1?a.ph(i,k):'');
+}
 function badges(c){
   const b=[];
   if(c.firstHand)b.push(`<span class="badge or">${esc(t('b').firstHand)}</span>`);
@@ -284,7 +298,7 @@ function specList(c){
   return [c.year,kmTxt(c),c.fuel&&t('fuel')[c.fuel],c.gear&&t('gearS')[c.gear]].filter(Boolean);
 }
 function card(c){
-  const alt=`${c.name} ${c.year}`;
+  const alt=carAlt(c);
   return `<a class="car" href="${carUrl(c)}" data-id="${c.id}">
     <div class="car-media">
       <img src="${img(c,c.photos[0],1)}" alt="${esc(alt)}" loading="lazy" decoding="async"${c.photos.length?'':' class="nophoto"'}>
@@ -306,7 +320,7 @@ function card(c){
 /* the car viewer's photos and sheet, as HTML (also used by tools/build.mjs to write each car's page) */
 function galHTML(c){
   const ph=c.photos.length?c.photos:[null];
-  return ph.map((n,i)=>`<figure${n==null?' class="nophoto"':''}><img src="${img(c,n)}" alt="${esc(c.name)} ${c.year}, photo ${i+1}" ${i>1?'loading="lazy"':''} decoding="async"></figure>`).join('');
+  return ph.map((n,i)=>`<figure${n==null?' class="nophoto"':''}><img src="${img(c,n)}" alt="${esc(n==null?carAlt(c):carAlt(c,i+1,ph.length))}" ${i>1?'loading="lazy"':''} decoding="async"></figure>`).join('');
 }
 function dInfoHTML(c,embed){
   const s=t('spec'),rows=[
@@ -546,7 +560,7 @@ function renderVisit(){
   const c=byId[vCar.value],box=$('.visit-img'),im=$('#visitImg');
   box.classList.toggle('logo',!c);
   im.src=c?img(c,c.photos[0],1):LOGO;
-  im.alt=c?`${c.name} ${c.year}`:'';
+  im.alt=c?carAlt(c):'';
   $('#visitCar').textContent=c?`${c.name} ${c.year}`:t('anyCar');
   $('#visitSub').textContent=c?[kmTxt(c),priceTxt(c)].filter(Boolean).join(' · '):t('visitDef');
 }

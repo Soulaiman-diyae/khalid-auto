@@ -320,14 +320,14 @@ for (const l of LANGS) for (const doc of ['privacy', 'terms']) pages.push(legalP
 for (const p of pages) write(p.pagePath + 'index.html', p.html);
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${LANGS.flatMap(l => [null, ...CARS].map(c => {
   const loc = x => abs(c ? carPath(x, c) : homePath(x));
   return `  <url>
     <loc>${loc(l)}</loc>
 ${LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${loc(x)}"/>`).join('\n')}
     <xhtml:link rel="alternate" hreflang="x-default" href="${loc('ar')}"/>
-  </url>`;
+${c ? c.photos.map(n => `    <image:image><image:loc>${abs(`assets/cars/${c.id}-${n}.webp`)}</image:loc></image:image>`).join('\n') + '\n' : ''}  </url>`;
 })).join('\n')}
 ${LANGS.flatMap(l => ['privacy', 'terms'].map(doc => `  <url>
     <loc>${abs(legalPath(l, doc))}</loc>
